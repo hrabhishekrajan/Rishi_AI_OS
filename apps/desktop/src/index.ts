@@ -3,6 +3,7 @@ import { join } from "node:path";
 import process from "node:process";
 import { TelegramChannel } from "./channels";
 import { detectCapabilities } from "./capabilities";
+import { acquireInstanceLock } from "./instance";
 import {
   addMessage,
   addSubscriber,
@@ -23,7 +24,10 @@ function print(value: unknown) {
   console.log(JSON.stringify(value, null, 2));
 }
 
+let releaseInstanceLock = () => {};
+
 try {
+  releaseInstanceLock = acquireInstanceLock(dataDir);
   if (command === "capabilities") {
     print(detectCapabilities());
   } else if (command === "chat") {
@@ -74,5 +78,6 @@ try {
   });
   process.exitCode = 1;
 } finally {
+  releaseInstanceLock();
   db.close();
 }

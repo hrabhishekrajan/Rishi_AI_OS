@@ -1,0 +1,47 @@
+import { expect, test } from "bun:test";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { openDatabase, recordTelemetry } from "../src/db";
+import { acquireInstanceLock } from "../src/instance";
+import { sanitizeTelemetry } from "../src/telemetry";
+
+test("instance lock rejects an active process and replaces a stale lock", () => {
+  const directory = mkdtempSync(join(tmpdir(), "rishi-instance-"));
+  try {
+    const lockPath = join(directory, "instance.lock");
+    writeFileSync(lockPath, String(process.pid));
+    expect(() => acquireInstanceLock(directory)).toThrow("already running");
+    writeFileSync(lockPath, "999999");
+    const release = acquireInstanceLock(directory);
+    expect(readFileSync(lockPath, "utf8")).toBe(String(process.pid));
+    release();
+    expect(() => readFileSync(lockPath, "utf8")).toThrow();
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("telemetry sanitization strips paths and URLs", () => {
+  const sanitized = sanitizeTelemetry({
+    channel: "cli",
+    path: "/secret",
+    url: "https://example.com",
+    count: 2,
+  });
+  expect(sanitized).toEqual({ channel: "cli", count: "2" });
+});
+
+test("database telemetry stores sanitized data", () => {
+  const directory = mkdtempSync(join(tmpdir(), "rishi-telemetry-"));
+  const db = openDatabase(directory);
+  try {
+    recordTelemetry(db, "chat.message", { channel: "cli", path: "/secret" });
+    const row = db.query("SELECT data FROM telemetry").get() as { data: string };
+    expect(row.data).not.toContain("/secret");
+    expect(row.data).toContain("cli");
+  } finally {
+    db.close();
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

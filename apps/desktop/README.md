@@ -24,6 +24,12 @@ RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop telemetry
 TELEGRAM_BOT_TOKEN=<token> RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop telegram --once
 ```
 
+## Desktop hardening
+
+- A single-instance lock prevents concurrent desktop processes and recovers stale locks.
+- Telemetry records only allowlisted primitive fields; paths, URLs, tokens, and free-form content are excluded.
+- The lock is released when the CLI exits.
+
 ## Capabilities and boundaries
 
 - `bun:sqlite` stores tenants, subscribers, messages, and local telemetry.

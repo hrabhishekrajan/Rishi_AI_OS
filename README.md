@@ -128,7 +128,7 @@ The Phase 7 desktop prototype builds single-file Linux and Windows executables w
 make desktop-check
 ```
 
-It includes local chat, voice intake, Telegram polling, local telemetry, tenants, and subscribers. See [apps/desktop/README.md](apps/desktop/README.md) and [docs/COMPARISON.md](docs/COMPARISON.md).
+It includes local chat, voice intake, Telegram polling, local telemetry, tenants, subscribers, single-instance locking, and sanitized telemetry. See [apps/desktop/README.md](apps/desktop/README.md) and [docs/COMPARISON.md](docs/COMPARISON.md).
 
 ## Native MCP, ACP, and FastAPI layer
 

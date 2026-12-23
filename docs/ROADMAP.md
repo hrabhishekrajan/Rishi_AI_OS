@@ -146,4 +146,20 @@ Remaining:
 - MetaMCP middleware and observability
 - Remote gateway authentication and tenant isolation
 
+## Phase 9 — Desktop hardening
+
+Current increment:
+
+- Single-instance locking with stale-lock recovery
+- Telemetry field sanitization
+- Cline Desktop pattern review
+- Bun hardening tests
+
+Remaining:
+
+- Windows installer signing and process cleanup
+- Sidecar HTTP/WebSocket transport
+- OS secure storage for credentials
+- Desktop telemetry opt-out controls
+
 Each phase should produce runnable, tested increments rather than only documentation.
