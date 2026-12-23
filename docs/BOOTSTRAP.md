@@ -32,7 +32,9 @@ The JSON manifest contains:
 
 - `host`: OS, kernel, architecture, firmware, CPU, memory, block devices, GPUs, network interfaces, virtualization, display, and kernel features.
 - `driver_hints`: conservative follow-up requirements for detected NVIDIA/GPU hardware, virtualization, zram, and network interfaces. Exact driver packages still depend on the base OS.
-- `components`: the state of each catalog entry.
+- `installation`: `recommend_only` mode with automatic installation disabled.
+- `model_requirements`: device-aware local model, SLM, multimodal, and accelerator recommendations.
+- `components`: the state of each catalog entry, including model runtimes, gateways, memory, observability, deployment, and framework integrations.
 - `profile`: the selected deployment profile.
 - `profile_selection`: `explicit` or `heuristic`.
 
@@ -54,6 +56,9 @@ The catalog is in [config/rishi-components.json](../config/rishi-components.json
 - eStargz and LazyPull.
 - zram, zstd, zswap, rclone, union filesystems, and Syncthing.
 - Sandbox tools, Perplexity integration candidates, FOSS workers, computer use, Cloudflare agents, Vercel agents, and FOSS tool stacks.
+- llamafile, llama.cpp, Bifrost, LiteLLM, local models, multimodal models, and SLMs.
+- Vellum assistant memory, Tencent Hy-Memory 2.0, HyAgent, and Weave.
+- Pinokio, Coolify, Dokploy, Hermes Agent, smolagents, PocketFlow, and IronClaw.
 
 Names are normalized where the request used informal spelling. Perplexity, FOSS worker, computer-use, Cloudflare, and Vercel entries are integration candidates; no unsupported standard CLI is assumed.
 

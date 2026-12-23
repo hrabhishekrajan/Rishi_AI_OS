@@ -282,6 +282,168 @@
       "modules": [],
       "profiles": ["portable", "desktop", "server"],
       "notes": "Capability placeholder for the future FOSS application catalog."
+    },
+    {
+      "id": "llamafile",
+      "name": "llamafile",
+      "category": "model-runtime",
+      "commands": ["llamafile"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Single-file local LLM runtime; a strong CPU and low-resource candidate."
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "category": "model-runtime",
+      "commands": ["llama-cli", "llama-server"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Local inference runtime with CPU, CUDA, ROCm, Metal, and other backend options."
+    },
+    {
+      "id": "bifrost",
+      "name": "Bifrost",
+      "category": "model-gateway",
+      "commands": ["bifrost"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "AI, LLM, MCP, and agent gateway adapter candidate."
+    },
+    {
+      "id": "litellm",
+      "name": "LiteLLM",
+      "category": "model-gateway",
+      "commands": ["litellm"],
+      "modules": ["litellm"],
+      "profiles": ["desktop", "server"],
+      "notes": "Model proxy and gateway adapter candidate for local and cloud models."
+    },
+    {
+      "id": "local-model",
+      "name": "Local model catalog",
+      "category": "model",
+      "commands": [],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Capability placeholder for locally installed and auto-selected models."
+    },
+    {
+      "id": "multimodal",
+      "name": "Multimodal models",
+      "category": "model",
+      "commands": [],
+      "modules": ["transformers"],
+      "profiles": ["desktop", "server"],
+      "notes": "Local multimodal model adapter candidate; hardware support depends on the model and runtime."
+    },
+    {
+      "id": "slm",
+      "name": "Small language models",
+      "category": "model",
+      "commands": ["llama-cli", "llama-server"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "SLM selection candidate for limited RAM and portable deployments."
+    },
+    {
+      "id": "vellum-assistant",
+      "name": "Vellum assistant memory",
+      "category": "memory",
+      "commands": [],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Vellum assistant memory adapter candidate; integration-specific installation is required."
+    },
+    {
+      "id": "hymemory2",
+      "name": "Tencent Hy-Memory 2.0",
+      "category": "memory",
+      "commands": [],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Hy-Memory 2.0 long-term agent memory adapter candidate."
+    },
+    {
+      "id": "hyagent",
+      "name": "HyAgent",
+      "category": "agents",
+      "commands": ["hyagent"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "HyAgent integration candidate; no standard CLI is assumed."
+    },
+    {
+      "id": "weave",
+      "name": "Weave",
+      "category": "observability",
+      "commands": ["weave"],
+      "modules": ["weave"],
+      "profiles": ["desktop", "server"],
+      "notes": "Agent tracing and observability adapter candidate."
+    },
+    {
+      "id": "pinokio",
+      "name": "Pinokio",
+      "category": "deployment",
+      "commands": ["pinokio"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "One-click local application launcher and recipe adapter candidate."
+    },
+    {
+      "id": "coolify",
+      "name": "Coolify",
+      "category": "deployment",
+      "commands": ["coolify"],
+      "modules": [],
+      "profiles": ["server"],
+      "notes": "Self-hosted deployment platform adapter candidate."
+    },
+    {
+      "id": "dokploy",
+      "name": "Dokploy",
+      "category": "deployment",
+      "commands": ["dokploy"],
+      "modules": [],
+      "profiles": ["server"],
+      "notes": "Deployment platform adapter candidate; spelling normalized from dockploy."
+    },
+    {
+      "id": "hermesagent",
+      "name": "Hermes Agent",
+      "category": "agents",
+      "commands": ["hermes-agent", "hermesagent"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Nous Research Hermes Agent runtime adapter candidate."
+    },
+    {
+      "id": "smolagents",
+      "name": "smolagents",
+      "category": "frameworks",
+      "commands": [],
+      "modules": ["smolagents"],
+      "profiles": ["desktop", "server"],
+      "notes": "Hugging Face agent framework adapter candidate."
+    },
+    {
+      "id": "pocketflow",
+      "name": "PocketFlow",
+      "category": "frameworks",
+      "commands": [],
+      "modules": ["pocketflow"],
+      "profiles": ["desktop", "server"],
+      "notes": "Lightweight agent framework adapter candidate."
+    },
+    {
+      "id": "ironclaw",
+      "name": "IronClaw",
+      "category": "agents",
+      "commands": ["ironclaw"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Privacy and security focused Agent OS adapter candidate; the exact upstream project must be selected."
     }
   ]
 }

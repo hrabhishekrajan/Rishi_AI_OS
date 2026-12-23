@@ -5,13 +5,13 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "agent0_runtime", ROOT / "agents" / "agent0" / "runtime.py"
+    "rishi_agent_runtime", ROOT / "agents" / "rishi-agent" / "runtime.py"
 )
-agent0_runtime = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(agent0_runtime)
+rishi_agent_runtime = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(rishi_agent_runtime)
 
 
-class Agent0RuntimeTests(unittest.TestCase):
+class RishiAgentRuntimeTests(unittest.TestCase):
     def setUp(self):
         self.tempdir = tempfile.TemporaryDirectory()
         self.root = Path(self.tempdir.name)
@@ -21,7 +21,7 @@ class Agent0RuntimeTests(unittest.TestCase):
         (self.workspace / "sub").mkdir()
         (self.workspace / "sub" / "b.txt").write_text("beta", encoding="utf-8")
         (self.root / "outside.txt").write_text("outside", encoding="utf-8")
-        self.agent = agent0_runtime.Agent0(self.workspace)
+        self.agent = rishi_agent_runtime.RishiAgent(self.workspace)
 
     def tearDown(self):
         self.tempdir.cleanup()

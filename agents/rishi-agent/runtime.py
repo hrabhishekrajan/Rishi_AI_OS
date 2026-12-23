@@ -66,13 +66,13 @@ def read_file(workspace, args):
     }
 
 
-class Agent0:
+class RishiAgent:
     def __init__(self, workspace, audit_path=None):
         self.workspace = Path(workspace).resolve()
         self.audit_path = (
             Path(audit_path)
             if audit_path
-            else self.workspace / ".rishi" / "agent0-audit.jsonl"
+            else self.workspace / ".rishi" / "rishi-agent-audit.jsonl"
         )
         self.registry = ToolRegistry()
         self.registry.register(

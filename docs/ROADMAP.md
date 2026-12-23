@@ -5,7 +5,7 @@
 - Project vision and architecture
 - Deployment profiles
 - Safety model
-- `agent0` worker contract
+- `rishi-agent` worker contract
 - Repository scaffold
 
 ## Phase 1 — Bootstrap prototype
@@ -33,12 +33,15 @@ Current increment:
 - Explicit approval workflow
 - Workspace-confined read-only execution
 - Verification and audit log
-- `agent0` implementation and tests
+- `rishi-agent` implementation and tests
+- Device-aware model requirements
+- Model, memory, observability, deployment, and framework integration catalog
 
 Remaining:
 
 - Full command sandboxing
 - Write and research tools
+- Native model, memory, and deployment adapters
 - Multi-step autonomous workflows
 
 ## Phase 3 — Workspace
