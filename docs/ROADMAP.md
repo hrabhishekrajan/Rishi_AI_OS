@@ -46,11 +46,19 @@ Remaining:
 
 ## Phase 3 — Workspace
 
-- Files and notes
+Current increment:
+
+- Markdown notes
+- Local knowledge vault indexing and search
+- Basic development project scaffolding
+- Workspace unit tests
+
+Remaining:
+
 - Office productivity tools
-- Development project scaffolding
-- Research and content workflows
-- Local knowledge vault
+- Research workflows
+- Content creation pipelines
+- Inventory and advanced knowledge base features
 
 ## Phase 4 — Portable image
 
