@@ -2,6 +2,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
@@ -49,6 +50,41 @@ class WorkspaceTests(unittest.TestCase):
         self.assertTrue((self.root / "demo-app" / "src").is_dir())
         self.assertTrue((self.root / "demo-app" / "tests").is_dir())
         self.assertTrue((self.root / "demo-app" / "README.md").is_file())
+
+    def test_backup_and_restore(self):
+        source_root = self.root / "source"
+        source_root.mkdir()
+        workspace = rishi_workspace.Workspace(source_root)
+        workspace.add_note("My Note", "alpha beta")
+        (source_root / ".rishi").mkdir()
+        (source_root / ".rishi" / "private").write_text("private", encoding="utf-8")
+        (source_root / ".git").mkdir()
+        (source_root / ".git" / "config").write_text("private", encoding="utf-8")
+        outside = self.root / "outside.txt"
+        outside.write_text("outside", encoding="utf-8")
+        (source_root / "linked.txt").symlink_to(outside)
+        backup = self.root / "backup.zip"
+        created = rishi_workspace.create_backup(source_root, backup)
+        self.assertTrue(created["success"])
+        with zipfile.ZipFile(backup) as archive:
+            names = archive.namelist()
+            self.assertNotIn(".rishi/private", names)
+            self.assertNotIn(".git/config", names)
+            self.assertNotIn("linked.txt", names)
+        restored_root = self.root / "restored"
+        restored_root.mkdir()
+        restored = rishi_workspace.restore_backup(restored_root, backup)
+        self.assertTrue(restored["success"])
+        self.assertTrue((restored_root / "notes" / "my-note.md").is_file())
+
+    def test_restore_rejects_unsafe_paths(self):
+        backup = self.root / "unsafe.zip"
+        with zipfile.ZipFile(backup, "w") as archive:
+            archive.writestr("../escape.txt", "bad")
+        restored_root = self.root / "restored"
+        with self.assertRaises(ValueError):
+            rishi_workspace.restore_backup(restored_root, backup)
+        self.assertFalse((self.root / "escape.txt").exists())
 
     def test_slugify_rejects_empty_name(self):
         with self.assertRaises(ValueError):

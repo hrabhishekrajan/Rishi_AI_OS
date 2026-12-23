@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from workspace import Workspace
+from workspace import Workspace, create_backup, restore_backup
 
 
 def main():
@@ -29,6 +29,13 @@ def main():
     project_init = project_commands.add_parser("init")
     project_init.add_argument("name")
 
+    backup = commands.add_parser("backup")
+    backup_commands = backup.add_subparsers(dest="backup_command", required=True)
+    backup_create = backup_commands.add_parser("create")
+    backup_create.add_argument("output")
+    backup_restore = backup_commands.add_parser("restore")
+    backup_restore.add_argument("backup")
+
     args = parser.parse_args()
     workspace = Workspace(args.workspace)
     try:
@@ -42,6 +49,10 @@ def main():
             result = workspace.index_vault()
         elif args.command == "vault":
             result = workspace.search_vault(args.query)
+        elif args.command == "backup" and args.backup_command == "create":
+            result = create_backup(args.workspace, args.output)
+        elif args.command == "backup":
+            result = restore_backup(args.workspace, args.backup)
         else:
             result = workspace.init_project(args.name)
     except (OSError, ValueError, json.JSONDecodeError) as error:

@@ -4,7 +4,7 @@
 
 Rishi_AI_OS is being designed as a family of deployment profiles for portable USB drives, laptops, desktops, and headless servers/VPS instances. The goal is a fast, stable local foundation with a local-first AI agent ecosystem and optional cloud services.
 
-> **Status:** Foundation, read-only bootstrap detection, and the `rishi-agent` Phase 2 prototype. This repository defines the vision, architecture, roadmap, worker contract, host requirements inventory, and integration catalog. It is not a bootable OS image yet.
+> **Status:** Foundation, read-only bootstrap detection, agent/workspace/portable-image/fleet prototypes, a single-file desktop prototype, and native API prototypes. This repository defines the vision, architecture, roadmap, worker contract, host requirements inventory, and integration catalog. It is not a bootable OS image yet.
 
 ## Vision
 
@@ -68,7 +68,7 @@ The component catalog covers the requested runtimes, inference engines, local mo
 
 ## rishi-agent
 
-`rishi-agent` is the first autonomous worker in this repository. Its Phase 2 prototype converts intent into planned, explicitly approved, workspace-confined read-only actions with verification and audit logging.
+`rishi-agent` is the first autonomous worker in this repository. Its Phase 2 prototype converts intent into planned, explicitly approved, workspace-confined file actions with verification and audit logging.
 
 ```sh
 python3 agents/rishi-agent/cli.py "list files" --workspace . --approve
@@ -83,6 +83,7 @@ The Phase 3 workspace provides local Markdown notes, a searchable knowledge vaul
 ```sh
 python3 apps/workspace/cli.py --workspace . notes add "My Note" "alpha beta"
 python3 apps/workspace/cli.py --workspace . vault search beta
+python3 apps/workspace/cli.py --workspace . backup create /tmp/rishi-workspace.zip
 ```
 
 See [apps/workspace/README.md](apps/workspace/README.md).
@@ -153,11 +154,13 @@ README.md                 Project overview
   rishi-components.json   Bootstrap component catalog
   rishi-editions.json     Edition and entitlement policy
   mcp-gateway.json        MCP and external gateway configuration
+  activepieces-flow.json  Activepieces flow configuration
  docs/
   ARCHITECTURE.md          System architecture and safety model
   BOOTSTRAP.md             Read-only detector usage and safety
   INTEGRATIONS.md          Unified model, memory, and deployment architecture
   COMPARISON.md            FOSS comparison and single-file findings
+  COMPLETENESS.md          Phase-by-phase completeness audit
   MCP.md                   Native MCP, ACP, FastAPI, MetaMCP, and Activepieces layer
   PRODUCTION.md            Production readiness checklist
   DEPLOYMENT.md            Hardware detection and deployment profiles

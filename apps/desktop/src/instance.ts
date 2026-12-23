@@ -1,4 +1,4 @@
-import { closeSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, closeSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 
@@ -26,6 +26,7 @@ export function acquireInstanceLock(dataDir: string): () => void {
       } finally {
         closeSync(descriptor);
       }
+      if (process.platform !== "win32") chmodSync(lockPath, 0o600);
       return () => {
         try {
           unlinkSync(lockPath);

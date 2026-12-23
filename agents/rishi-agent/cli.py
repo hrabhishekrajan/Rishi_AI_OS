@@ -12,7 +12,7 @@ def main():
     parser.add_argument(
         "--approve",
         action="store_true",
-        help="Approve the planned read-only tools.",
+        help="Approve the planned tools.",
     )
     parser.add_argument("--audit", help="Audit log path.")
     args = parser.parse_args()

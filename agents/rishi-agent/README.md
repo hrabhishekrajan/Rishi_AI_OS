@@ -11,12 +11,12 @@ Convert high-level intent into planned, policy-checked, verified actions.
 The current runtime provides:
 
 - natural-language intent input through a CLI;
-- deterministic planning for `list files` and `read <path>`;
+- deterministic planning for `list files`, `read <path>`, `write <path> <content>`, and two-step list/read workflows;
 - a tool registry;
 - explicit `--approve` approval before execution;
-- workspace-confined read-only file tools;
+- workspace-confined file tools with approved writes;
 - result verification and JSON output;
-- a JSONL audit log that excludes file contents.
+- a JSONL audit log that excludes file contents and redacts write intents.
 
 No shell or arbitrary command execution tool is registered in Phase 2. Workspace confinement is not a substitute for a full OS sandbox.
 
@@ -26,6 +26,7 @@ No shell or arbitrary command execution tool is registered in Phase 2. Workspace
 python3 agents/rishi-agent/cli.py "list files" --workspace .
 python3 agents/rishi-agent/cli.py "list files" --workspace . --approve
 python3 agents/rishi-agent/cli.py "read README.md" --workspace . --approve
+python3 agents/rishi-agent/cli.py "write notes/example.txt hello" --workspace . --approve
 ```
 
 Without `--approve`, the runtime returns `awaiting_approval`. Unsupported intents return `needs_clarification`. The default audit log is `.rishi/rishi-agent-audit.jsonl` in the workspace.
@@ -66,4 +67,4 @@ Supported integration patterns are adapter-based. They do not imply that every e
 
 ## Status
 
-Phase 2 prototype implemented under the `rishi-agent` name. Full command sandboxing, write tools, model installation, memory adapters, deployment adapters, and multi-step autonomous workflows remain future work.
+Phase 2 prototype implemented under the `rishi-agent` name. Full command sandboxing, research tools, model installation, memory adapters, deployment adapters, and general multi-step autonomous workflows remain future work.

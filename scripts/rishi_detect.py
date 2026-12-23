@@ -317,6 +317,12 @@ def detect_component(component, kernel_features):
     }
 
 
+def select_base_os(profile, host):
+    if profile == "portable" or host.get("memory", {}).get("total_mib", 0) < 2048:
+        return "alpine"
+    return "debian"
+
+
 def build_manifest(catalog, profile, host, profile_selection):
     kernel_features = host.get("kernel_features", {})
     components = []
@@ -330,6 +336,12 @@ def build_manifest(catalog, profile, host, profile_selection):
         "schema_version": 1,
         "profile": profile,
         "profile_selection": profile_selection,
+        "base_os": select_base_os(profile, host),
+        "first_boot": {
+            "profile": profile,
+            "base_os": select_base_os(profile, host),
+            "mode": "read_only",
+        },
         "host": host,
         "driver_hints": detect_driver_hints(host),
         "installation": {"mode": "recommend_only", "auto_install": False},

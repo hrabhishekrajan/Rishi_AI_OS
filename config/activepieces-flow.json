@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "flow": "rishi-autonomous",
+  "trigger": {
+    "type": "mcp_tool",
+    "name": "autonomous"
+  },
+  "steps": [
+    {
+      "action": "approve",
+      "required": true
+    },
+    {
+      "action": "execute",
+      "tool": "echo"
+    }
+  ],
+  "output": {
+    "channel": "mcp"
+  }
+}
