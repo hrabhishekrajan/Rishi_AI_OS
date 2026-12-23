@@ -24,9 +24,16 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.4.0"
+      - run: bun apps/desktop/scripts/bundle.ts --windows
+      - run: python3 -c "import json; assert [p['platform'] for p in json.load(open('apps/desktop/dist/bundle-manifest.json'))['packages']] == ['windows']"
       - run: make desktop-check
       - run: apps/desktop/dist/linux/rishi-launcher.sh capabilities
         env:
           RISHI_DATA_DIR: /tmp/rishi-data
       - run: tar -tzf apps/desktop/dist/rishi-desktop-linux-x64.tar.gz >/dev/null
       - run: unzip -t apps/desktop/dist/rishi-desktop-windows-x64.zip
+      - run: |
+          for file in LICENSE NOTICE THIRD_PARTY_NOTICES.md LICENSING.md; do
+            tar -tzf apps/desktop/dist/rishi-desktop-linux-x64.tar.gz | grep -qx "$file"
+            unzip -Z1 apps/desktop/dist/rishi-desktop-windows-x64.zip | grep -qx "$file"
+          done

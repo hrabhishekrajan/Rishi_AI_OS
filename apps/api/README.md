@@ -32,4 +32,4 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize"}' | uv run --projec
 
 The ACP adapter implements a minimal protocol-v1 JSON-RPC surface for `initialize`, `session/new`, `session/prompt`, `session/close`, `session/list`, and `session/cancel`.
 
-See [docs/MCP.md](../docs/MCP.md) for MetaMCP, Activepieces, and gateway layering.
+See [docs/MCP.md](../../docs/MCP.md) for MetaMCP, Activepieces, and gateway layering.
