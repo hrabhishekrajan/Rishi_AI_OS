@@ -5,7 +5,7 @@
 - Project vision and architecture
 - Deployment profiles
 - Safety model
-- `agent0` worker contract
+- `rishi-agent` worker contract
 - Repository scaffold
 
 ## Phase 1 — Bootstrap prototype
@@ -25,13 +25,24 @@ Remaining:
 
 ## Phase 2 — Agent runtime prototype
 
+Current increment:
+
 - Intent input through CLI
-- Task planning
+- Deterministic task planning
 - Tool registry
-- Sandboxed execution
-- Approval workflow
+- Explicit approval workflow
+- Workspace-confined read-only execution
 - Verification and audit log
-- `agent0` implementation
+- `rishi-agent` implementation and tests
+- Device-aware model requirements
+- Model, memory, observability, deployment, and framework integration catalog
+
+Remaining:
+
+- Full command sandboxing
+- Write and research tools
+- Native model, memory, and deployment adapters
+- Multi-step autonomous workflows
 
 ## Phase 3 — Workspace
 

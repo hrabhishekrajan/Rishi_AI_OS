@@ -211,6 +211,46 @@ def detect_driver_hints(host):
     ]
 
 
+def detect_model_requirements(host):
+    requirements = {}
+    gpu_text = " ".join(host.get("gpus", [])).lower()
+    memory_mib = host.get("memory", {}).get("total_mib", 0)
+    architecture = host.get("architecture", "").lower()
+    requirements["local-model"] = {
+        "runtimes": ["llamafile", "llama.cpp"],
+        "reason": "Local model runtime recommended for the rishi-agent runtime.",
+    }
+    if "nvidia" in gpu_text:
+        requirements["nvidia-acceleration"] = {
+            "runtimes": ["llama.cpp CUDA", "ONNX Runtime CUDA"],
+            "reason": "NVIDIA GPU detected.",
+        }
+    if "intel" in gpu_text:
+        requirements["openvino"] = {
+            "runtimes": ["OpenVINO"],
+            "reason": "Intel GPU or device detected; acceleration depends on model support.",
+        }
+    if "amd" in gpu_text or "advanced micro devices" in gpu_text:
+        requirements["rocm"] = {
+            "runtimes": ["llama.cpp ROCm", "ONNX Runtime ROCm"],
+            "reason": "AMD GPU detected; use a compatible build where available.",
+        }
+    if memory_mib < 8192:
+        requirements["slm"] = {
+            "runtimes": ["llamafile", "llama.cpp CPU"],
+            "reason": "Limited RAM detected; prefer a small language model.",
+        }
+    if architecture in ("aarch64", "arm64"):
+        requirements["arm64-build"] = {
+            "runtimes": ["llamafile", "llama.cpp ARM64"],
+            "reason": "ARM64 architecture detected.",
+        }
+    return [
+        {"id": identifier, **requirement}
+        for identifier, requirement in sorted(requirements.items())
+    ]
+
+
 def detect_host():
     os_release = parse_os_release(read_optional("/etc/os-release"))
     gpus = detect_gpus()
@@ -292,6 +332,8 @@ def build_manifest(catalog, profile, host, profile_selection):
         "profile_selection": profile_selection,
         "host": host,
         "driver_hints": detect_driver_hints(host),
+        "installation": {"mode": "recommend_only", "auto_install": False},
+        "model_requirements": detect_model_requirements(host),
         "components": components,
     }
 

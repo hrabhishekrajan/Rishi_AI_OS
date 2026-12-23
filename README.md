@@ -4,7 +4,7 @@
 
 Rishi_AI_OS is being designed as a family of deployment profiles for portable USB drives, laptops, desktops, and headless servers/VPS instances. The goal is a fast, stable local foundation with a local-first AI agent ecosystem and optional cloud services.
 
-> **Status:** Foundation plus a read-only bootstrap detector. This repository defines the vision, architecture, roadmap, initial `agent0` worker contract, and host requirements inventory. It is not a bootable OS image yet.
+> **Status:** Foundation, read-only bootstrap detection, and the `rishi-agent` Phase 2 prototype. This repository defines the vision, architecture, roadmap, worker contract, host requirements inventory, and integration catalog. It is not a bootable OS image yet.
 
 ## Vision
 
@@ -64,13 +64,17 @@ Run the read-only detector to inventory the host, driver hints, and requested co
 ./scripts/rishi-bootstrap.sh --profile auto
 ```
 
-The component catalog covers the requested runtimes, inference engines, container tools, VM and image features, memory/compression options, sync tools, sandboxes, and agent integrations. See [docs/BOOTSTRAP.md](docs/BOOTSTRAP.md).
+The component catalog covers the requested runtimes, inference engines, local model runtimes and gateways, container tools, VM and image features, memory/compression options, sync tools, sandboxes, memory and observability systems, deployment platforms, and agent frameworks. See [docs/BOOTSTRAP.md](docs/BOOTSTRAP.md) and [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
-## agent0
+## rishi-agent
 
-`agent0` is the first autonomous worker definition in this repository. Its responsibility is to convert intent into planned, policy-checked, verified actions.
+`rishi-agent` is the first autonomous worker in this repository. Its Phase 2 prototype converts intent into planned, explicitly approved, workspace-confined read-only actions with verification and audit logging.
 
-See [agents/agent0/README.md](agents/agent0/README.md) and [agents/agent0/AGENTS.md](agents/agent0/AGENTS.md).
+```sh
+python3 agents/rishi-agent/cli.py "list files" --workspace . --approve
+```
+
+See [agents/rishi-agent/README.md](agents/rishi-agent/README.md) and [agents/rishi-agent/AGENTS.md](agents/rishi-agent/AGENTS.md).
 
 ## Repository map
 
@@ -81,6 +85,7 @@ README.md                 Project overview
  docs/
   ARCHITECTURE.md          System architecture and safety model
   BOOTSTRAP.md             Read-only detector usage and safety
+  INTEGRATIONS.md          Unified model, memory, and deployment architecture
   DEPLOYMENT.md            Hardware detection and deployment profiles
   ROADMAP.md               Phased implementation plan
   LICENSING.md             Draft commercial licensing strategy
@@ -88,11 +93,14 @@ README.md                 Project overview
   rishi-bootstrap.sh       Shell entry point
   rishi_detect.py          Host and component detector
  agents/
-  agent0/
-    README.md              agent0 worker contract
-    AGENTS.md              agent0 operating instructions
+  rishi-agent/
+    README.md              rishi-agent worker contract and usage
+    AGENTS.md              rishi-agent operating instructions
+    runtime.py             Phase 2 agent runtime
+    cli.py                 Phase 2 CLI
  tests/
   test_rishi_detect.py     Detector unit tests
+  test_rishi_agent_runtime.py   rishi-agent runtime unit tests
 ```
 
 ## Roadmap

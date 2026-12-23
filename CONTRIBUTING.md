@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is in the foundation and bootstrap detection phase.
+This repository is in the bootstrap and agent runtime phases.
 
 - Keep changes focused and scoped.
 - Add tests for runtime behavior.

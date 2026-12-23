@@ -74,6 +74,7 @@ class RishiDetectTests(unittest.TestCase):
             catalog, "desktop", {"kernel_features": {}}, "explicit"
         )
         self.assertTrue(manifest["components"][0]["recommended_for_profile"])
+        self.assertFalse(manifest["installation"]["auto_install"])
 
     def test_driver_hints(self):
         host = {
@@ -89,6 +90,19 @@ class RishiDetectTests(unittest.TestCase):
         self.assertIn("zram", identifiers)
         self.assertIn("network-firmware", identifiers)
         self.assertNotIn("kvm", identifiers)
+
+    def test_model_requirements(self):
+        host = {
+            "gpus": ["VGA compatible controller: NVIDIA Corporation"],
+            "memory": {"total_mib": 4096},
+            "architecture": "x86_64",
+        }
+        requirements = rishi_detect.detect_model_requirements(host)
+        identifiers = {requirement["id"] for requirement in requirements}
+        self.assertIn("local-model", identifiers)
+        self.assertIn("nvidia-acceleration", identifiers)
+        self.assertIn("slm", identifiers)
+        self.assertNotIn("arm64-build", identifiers)
 
 
 if __name__ == "__main__":
