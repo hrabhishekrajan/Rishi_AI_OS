@@ -116,6 +116,7 @@ Current increment:
 
 - FOSS comparative analysis
 - Bun single-file Linux and Windows prototype
+- Linux/Windows launcher bundles, manifest, and distribution archives
 - `bun:sqlite` local database
 - Chat and voice intake
 - Telegram text and voice-file polling

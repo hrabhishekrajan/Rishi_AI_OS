@@ -25,6 +25,8 @@ jobs:
         with:
           bun-version: "1.4.0"
       - run: make desktop-check
-      - run: /tmp/rishi-desktop capabilities
+      - run: apps/desktop/dist/linux/rishi-launcher.sh capabilities
         env:
           RISHI_DATA_DIR: /tmp/rishi-data
+      - run: tar -tzf apps/desktop/dist/rishi-desktop-linux-x64.tar.gz >/dev/null
+      - run: unzip -t apps/desktop/dist/rishi-desktop-windows-x64.zip
