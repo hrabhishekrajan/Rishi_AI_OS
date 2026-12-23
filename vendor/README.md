@@ -1,6 +1,6 @@
 # Vendored Repositories
 
-These directories contain complete source trees, excluding `.git`, for later adapter review and integration.
+These directories contain complete source trees, excluding `.git`, for later adapter review and integration. See [Third-Party Notices](../THIRD_PARTY_NOTICES.md) and [Licensing and Distribution](../docs/LICENSING.md) before redistributing them.
 
 ## zx
 

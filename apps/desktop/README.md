@@ -9,7 +9,7 @@ make desktop-bundle
 make desktop-check
 ```
 
-`make desktop-bundle` uses Bun 1.4.0 to create the Linux and Windows packages. From `apps/desktop`, `bun run bundle` is equivalent. Archive creation uses `tar` for Linux and `zip` or PowerShell for Windows; install those tools if your host does not provide them.
+`make desktop-bundle` uses Bun 1.4.0 to create both packages. From `apps/desktop`, use `bun run bundle:windows` for a Windows-only build, `bun run bundle:linux` for a Linux-only build, or `bun run bundle` for both. Archive creation uses `tar` for Linux and `zip` or PowerShell for Windows; install those tools if your host does not provide them. A Windows-only build uses PowerShell and does not require `tar` or `zip`.
 
 The generated files are:
 
@@ -62,4 +62,4 @@ apps\desktop\dist\windows\rishi-launcher.cmd chat "hello"
 - Telemetry remains local. Remote telemetry, model inference, and multi-tenant serving APIs are future work.
 - The Telegram token is read from the environment and is not written to logs.
 
-See [docs/COMPARISON.md](../docs/COMPARISON.md) for the FOSS comparison and single-file constraints.
+See [docs/COMPARISON.md](../../docs/COMPARISON.md) for the FOSS comparison and single-file constraints, [docs/INSTALL.md](../../docs/INSTALL.md) for the Windows and Linux quick-start, [docs/FAQ.md](../../docs/FAQ.md) for troubleshooting, and [docs/LICENSING.md](../../docs/LICENSING.md) for license and distribution status.

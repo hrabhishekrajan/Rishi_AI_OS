@@ -9,12 +9,29 @@ import {
 import { join, resolve } from "node:path";
 import process from "node:process";
 
+type PackagePlatform = "linux" | "windows";
+type BundlePackage = {
+  platform: PackagePlatform;
+  architecture: "x64";
+  directory: string;
+  executable: string;
+  launcher: string;
+  archive: string;
+};
+
 const desktopRoot = resolve(import.meta.dir, "..");
 const distRoot = join(desktopRoot, "dist");
-const linuxRoot = join(distRoot, "linux");
-const windowsRoot = join(distRoot, "windows");
-const linuxArchive = join(distRoot, "rishi-desktop-linux-x64.tar.gz");
-const windowsArchive = join(distRoot, "rishi-desktop-windows-x64.zip");
+const requestedPlatform = process.argv[2];
+if (
+  requestedPlatform &&
+  requestedPlatform !== "--linux" &&
+  requestedPlatform !== "--windows"
+) {
+  throw new Error("usage: bun scripts/bundle.ts [--linux|--windows]");
+}
+const selectedPlatform = requestedPlatform?.slice(2) as
+  | PackagePlatform
+  | undefined;
 
 const linuxLauncher = `#!/usr/bin/env sh
 set -eu
@@ -46,6 +63,25 @@ ONNX Runtime, OpenVINO, CPython, llama.cpp, and llamafile remain optional sideca
 This bundle launches the existing CLI; it is not a signed graphical installer.
 `;
 
+const packages: BundlePackage[] = [
+  {
+    platform: "linux",
+    architecture: "x64",
+    directory: "linux",
+    executable: "rishi-desktop",
+    launcher: "rishi-launcher.sh",
+    archive: "rishi-desktop-linux-x64.tar.gz",
+  },
+  {
+    platform: "windows",
+    architecture: "x64",
+    directory: "windows",
+    executable: "rishi-desktop.exe",
+    launcher: "rishi-launcher.cmd",
+    archive: "rishi-desktop-windows-x64.zip",
+  },
+].filter((pkg) => !selectedPlatform || pkg.platform === selectedPlatform);
+
 function run(command: string, args: string[], cwd: string) {
   const result = spawnSync(command, args, { cwd, stdio: "inherit" });
   if (result.error) throw result.error;
@@ -69,40 +105,34 @@ function build(target: string, output: string) {
   );
 }
 
-mkdirSync(linuxRoot, { recursive: true });
-mkdirSync(windowsRoot, { recursive: true });
-
-build("bun-linux-x64", join(linuxRoot, "rishi-desktop"));
-build("bun-windows-x64", join(windowsRoot, "rishi-desktop.exe"));
-
-writeFileSync(join(linuxRoot, "rishi-launcher.sh"), linuxLauncher, "utf8");
-writeFileSync(join(windowsRoot, "rishi-launcher.cmd"), windowsLauncher, "utf8");
-writeFileSync(join(linuxRoot, "README.txt"), linuxReadme, "utf8");
-writeFileSync(join(windowsRoot, "README.txt"), windowsReadme, "utf8");
-chmodSync(join(linuxRoot, "rishi-desktop"), 0o755);
-chmodSync(join(linuxRoot, "rishi-launcher.sh"), 0o755);
+for (const pkg of packages) {
+  const packageRoot = join(distRoot, pkg.directory);
+  rmSync(packageRoot, { recursive: true, force: true });
+  mkdirSync(packageRoot, { recursive: true });
+  build(
+    pkg.platform === "linux" ? "bun-linux-x64" : "bun-windows-x64",
+    join(packageRoot, pkg.executable),
+  );
+  writeFileSync(
+    join(packageRoot, pkg.launcher),
+    pkg.platform === "linux" ? linuxLauncher : windowsLauncher,
+    "utf8",
+  );
+  writeFileSync(
+    join(packageRoot, "README.txt"),
+    pkg.platform === "linux" ? linuxReadme : windowsReadme,
+    "utf8",
+  );
+  if (pkg.platform === "linux") {
+    chmodSync(join(packageRoot, pkg.executable), 0o755);
+    chmodSync(join(packageRoot, pkg.launcher), 0o755);
+  }
+}
 
 const manifest = {
   schema_version: 1,
   name: "rishi-desktop",
-  packages: [
-    {
-      platform: "linux",
-      architecture: "x64",
-      directory: "linux",
-      executable: "rishi-desktop",
-      launcher: "rishi-launcher.sh",
-      archive: "rishi-desktop-linux-x64.tar.gz",
-    },
-    {
-      platform: "windows",
-      architecture: "x64",
-      directory: "windows",
-      executable: "rishi-desktop.exe",
-      launcher: "rishi-launcher.cmd",
-      archive: "rishi-desktop-windows-x64.zip",
-    },
-  ],
+  packages,
 };
 writeFileSync(
   join(distRoot, "bundle-manifest.json"),
@@ -110,51 +140,46 @@ writeFileSync(
   "utf8",
 );
 
-rmSync(windowsArchive, { force: true });
-run(
-  "tar",
-  [
-    "-czf",
-    linuxArchive,
-    "rishi-desktop",
-    "rishi-launcher.sh",
-    "README.txt",
-  ],
-  linuxRoot,
-);
-if (process.platform === "win32") {
-  run(
-    "powershell",
-    [
-      "-NoProfile",
-      "-Command",
-      "Compress-Archive -Force -Path .\\* -DestinationPath ..\\rishi-desktop-windows-x64.zip",
-    ],
-    windowsRoot,
-  );
-} else {
-  run(
-    "zip",
-    [
-      "-q",
-      windowsArchive,
-      "rishi-desktop.exe",
-      "rishi-launcher.cmd",
-      "README.txt",
-    ],
-    windowsRoot,
-  );
+for (const pkg of packages) {
+  const packageRoot = join(distRoot, pkg.directory);
+  const archive = join(distRoot, pkg.archive);
+  rmSync(archive, { force: true });
+  if (pkg.platform === "linux") {
+    run(
+      "tar",
+      ["-czf", archive, pkg.executable, pkg.launcher, "README.txt"],
+      packageRoot,
+    );
+  } else if (process.platform === "win32") {
+    run(
+      "powershell",
+      [
+        "-NoProfile",
+        "-Command",
+        `Compress-Archive -Force -Path .\\* -DestinationPath ..\\${pkg.archive}`,
+      ],
+      packageRoot,
+    );
+  } else {
+    run(
+      "zip",
+      ["-q", archive, pkg.executable, pkg.launcher, "README.txt"],
+      packageRoot,
+    );
+  }
 }
 
-for (const artifact of [
-  join(linuxRoot, "rishi-desktop"),
-  join(linuxRoot, "rishi-launcher.sh"),
-  join(windowsRoot, "rishi-desktop.exe"),
-  join(windowsRoot, "rishi-launcher.cmd"),
-  linuxArchive,
-  windowsArchive,
-  join(distRoot, "bundle-manifest.json"),
-]) {
+const artifacts = [join(distRoot, "bundle-manifest.json")];
+for (const pkg of packages) {
+  const packageRoot = join(distRoot, pkg.directory);
+  artifacts.push(
+    join(packageRoot, pkg.executable),
+    join(packageRoot, pkg.launcher),
+    join(packageRoot, "README.txt"),
+    join(distRoot, pkg.archive),
+  );
+}
+for (const artifact of artifacts) {
   if (!existsSync(artifact)) throw new Error(`Missing bundle artifact: ${artifact}`);
 }
 

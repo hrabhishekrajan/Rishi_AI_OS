@@ -102,6 +102,7 @@ Current increment:
 - GitHub Actions CI
 - Security policy and pull request template
 - Production readiness checklist
+- Installation guide, FAQ, and third-party license inventory
 
 Remaining:
 

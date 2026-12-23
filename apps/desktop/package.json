@@ -6,6 +6,8 @@
     "test": "bun test tests",
     "build:linux": "bun build --compile --target=bun-linux-x64 src/index.ts --outfile dist/linux/rishi-desktop",
     "build:windows": "bun build --compile --target=bun-windows-x64 src/index.ts --outfile dist/windows/rishi-desktop.exe",
-    "bundle": "bun scripts/bundle.ts"
+    "bundle": "bun scripts/bundle.ts",
+    "bundle:linux": "bun scripts/bundle.ts --linux",
+    "bundle:windows": "bun scripts/bundle.ts --windows"
   }
 }

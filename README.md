@@ -162,11 +162,13 @@ README.md                 Project overview
   INTEGRATIONS.md          Unified model, memory, and deployment architecture
   COMPARISON.md            FOSS comparison and single-file findings
   COMPLETENESS.md          Phase-by-phase completeness audit
+  INSTALL.md               Installation and Windows/Linux quick-start
+  FAQ.md                   User troubleshooting and frequently asked questions
+  LICENSING.md             License inventory and distribution requirements
   MCP.md                   Native MCP, ACP, FastAPI, MetaMCP, and Activepieces layer
   PRODUCTION.md            Production readiness checklist
   DEPLOYMENT.md            Hardware detection and deployment profiles
   ROADMAP.md               Phased implementation plan
-  LICENSING.md             Draft commercial licensing strategy
  scripts/
   rishi-bootstrap.sh       Shell entry point
   rishi_detect.py          Host and component detector
@@ -219,10 +221,16 @@ README.md                 Project overview
 
 See [docs/ROADMAP.md](docs/ROADMAP.md).
 
+## User guides
+
+- [Installation and Windows quick-start](docs/INSTALL.md)
+- [FAQ and troubleshooting](docs/FAQ.md)
+- [Licensing and distribution](docs/LICENSING.md)
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-No open-source license has been selected yet. The draft commercial licensing strategy is in [docs/LICENSING.md](docs/LICENSING.md).
+No repo-wide open-source license has been selected yet. Third-party components retain their upstream licenses and notices. See [docs/LICENSING.md](docs/LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the inventory and distribution requirements; the commercial strategy remains a draft.
