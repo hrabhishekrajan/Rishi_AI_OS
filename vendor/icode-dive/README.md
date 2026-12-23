@@ -1,0 +1,530 @@
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <img src="assets/branding/banner.png" alt="iCode Dive — the open-source alternative to OpenAI Skydive. Say it. Dive does it. One voice for desktop actions and coding agents: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode, Pi and more to come." width="100%" />
+</p>
+
+<p align="center">
+  <strong>Say it. Dive does it.</strong><br/>
+  The open-source alternative to OpenAI Skydive — the voice-first, cross-platform computer-use harness.<br/>
+  One voice for desktop actions and your coding agents: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi.
+</p>
+
+<p align="center">
+  <a href="https://github.com/icodehq/icode-dive/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/icodehq/icode-dive?style=flat&color=08C"></a>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/github/license/icodehq/icode-dive?style=flat&color=08C"></a>
+  <img alt="Platform: cross-platform" src="https://img.shields.io/badge/platform-cross--platform-08C?style=flat">
+  <img alt="Telemetry: none" src="https://img.shields.io/badge/telemetry-none-08C?style=flat">
+  <img alt="Version: v0.3.2" src="https://img.shields.io/badge/version-v0.3.2-08C?style=flat">
+</p>
+
+<p align="center">
+  <a href="https://icodehq.vercel.app/"><strong>Website</strong></a> &nbsp;·&nbsp;
+  <a href="https://icodehq.github.io/icode-dive/"><strong>Dive site</strong></a> &nbsp;·&nbsp;
+  <a href="https://icodehq.github.io/icode-dive/realtime-models/"><strong>Realtime models primer</strong></a> &nbsp;·&nbsp;
+  <a href="https://icodehq.github.io/icode-dive/evaluating-realtime-models/"><strong>Realtime eval</strong></a> &nbsp;·&nbsp;
+  <a href="#features"><strong>Features</strong></a> &nbsp;·&nbsp;
+  <a href="#architecture"><strong>Architecture</strong></a> &nbsp;·&nbsp;
+  <a href="#install"><strong>Build &amp; install</strong></a> &nbsp;·&nbsp;
+  <a href="#roadmap"><strong>Roadmap</strong></a>
+</p>
+
+<p align="center">
+  <sub><strong>Also from iCode</strong></sub><br/>
+  <a href="https://github.com/icodehq/icode-workbench">
+    <img src="assets/branding/icode-workbench.svg" alt="" width="28" valign="middle" />
+    <strong>iCode Workbench</strong> — Run a fleet of agents. Keep the judgment.
+  </a><br/>
+  The open-source agent development environment for Claude Code, Codex, OpenCode and Pi.<br/>
+  Per-session Git worktrees, persistent terminals, in-place review, local / WSL / remote hosts, no telemetry.<br/>
+  <a href="https://icodehq.vercel.app/workbench/#install"><strong>Download</strong></a> &nbsp;·&nbsp;
+  <a href="https://icodehq.vercel.app/guides/">Guides</a> &nbsp;·&nbsp;
+  <a href="https://github.com/icodehq/icode-workbench/stargazers">Star on GitHub</a>
+</p>
+
+<p align="center">
+  🛠️ <strong>No hype. Hard engineering.</strong> We publish the results, including failures.
+</p>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="left">Capability dimension</th>
+      <th align="left">Qwen-Omni-Realtime</th>
+      <th align="left">Doubao-Seed-Realtime-1.0</th>
+      <th align="left">GLM-Realtime Flash</th>
+      <th align="left">Gemini 4 Live</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Visual grounding</td><td><strong>6/9 (67%)</strong></td><td><strong>6/9 (67%)</strong></td><td><strong>0/9 (0%)</strong></td><td><strong>6/9 (67%)</strong></td></tr>
+    <tr><td>Multi-step tasks</td><td><strong>6/6 (100%)</strong></td><td><strong>2/6 (33%)</strong></td><td><strong>0/6 (0%)</strong></td><td><strong>5/6 (83%)</strong></td></tr>
+    <tr><td>Screen reading (voice)</td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td><td><strong>9/9 (100%)</strong></td></tr>
+    <tr><td>Voice grounding (EN / noise / ZH)</td><td><strong>9/9 (100%)</strong></td><td><strong>5/9 (56%)</strong></td><td><strong>0/9 (0%)</strong></td><td><strong>9/9 (100%)</strong></td></tr>
+    <tr><td>Tool calling (voice)</td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td><strong>0/3 (0%)</strong></td><td><strong>3/3 (100%)</strong></td></tr>
+    <tr><td>Voice output</td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td><td><strong>3/3 (100%)</strong></td></tr>
+    <tr><td>Ambiguous instructions (voice)</td><td><strong>0/9 (0%)</strong></td><td><strong>0/9 (0%)</strong></td><td><strong>3/9 (33%)</strong></td><td><strong>0/9 (0%)</strong></td></tr>
+    <tr><td>Interruption / recovery (probe)</td><td><strong>PASS 2/2</strong></td><td><strong>PASS 2/2</strong></td><td>not run</td><td>not run</td></tr>
+    <tr><td><strong>Voice-first 16-task suite</strong></td><td><strong>12/16 (75%) × 3</strong></td><td><strong>28/48 (58%)</strong></td><td><strong>15/48 (31%)</strong></td><td><strong>35/48 (73%)</strong></td></tr>
+    <tr><td>Text input (not scored)</td><td>native text turn: supported</td><td><strong>NOT SUPPORTED</strong></td><td>empty response / unconfirmed</td><td>not tested</td></tr>
+  </tbody>
+</table>
+
+<p align="center">
+  <sub>Gemini 4 Live's 35/48 includes two spoken-form answers (“Four eight two one.”) accepted as <code>4821</code>; the raw strict keyword score was 33/48.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/README.md"><strong>Evaluation reports →</strong></a> &nbsp;·&nbsp;
+  <a href="https://icodehq.github.io/icode-dive/evaluating-realtime-models/">Evaluation framework</a> &nbsp;·&nbsp;
+  <a href="https://icodehq.github.io/icode-dive/realtime-models/">Realtime models primer</a> · <a href="https://icodehq.github.io/icode-dive/zh/realtime-models/">中文版</a>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/demo.gif" alt="iCode Dive demo: Dive Bar task, Confirm Pill review, completed Console steps" width="960" />
+</p>
+
+<p align="center">
+  <sub>Demo recorded with the offline scripted demo model and mock desktop bridge; real tasks use your configured vision model and native desktop bridge.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/console-history.png" alt="iCode Dive Console showing a task's readable steps, frame preview, plan, raw events, and saved task history" width="960" />
+</p>
+
+<p align="center">
+  <sub>The unified Console: searchable history, readable steps, frame previews, and full raw events in one workspace.</sub>
+</p>
+
+## What is iCode Dive?
+
+**Say it. Dive does it.** iCode Dive is an open-source, voice-first computer-use harness: a floating Dive Bar, an on-demand Console workspace, a transparent target Overlay, and a target-anchored Confirm Pill, driven by a single Go sidecar. One voice, one task, one result: Dive clicks, types, or calls Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode or Pi inside the same loop.
+
+Say or type a goal. iCode Dive observes the active window, asks a vision-capable model what to do, checks the action against your policy, shows what it is about to do on the target, and records every step. Side-effect actions can require explicit approval, run automatically, or stop at a dry-run plan. Your interaction surfaces are excluded from model screenshots by default.
+
+**Status: v0.3.2.** iCode Dive is a realtime-only computer-use harness: one realtime model (Qwen-Omni-Realtime or Gemini Live) handles microphone audio, spoken replies, optional active-window frames and policy-gated tool calls. The Go sidecar remains the harness around it — desktop bridges, policy, approvals, Confirm Pill, Overlay, local journal/history and JSON-RPC — while Electron is a thin shell. The old whisper.cpp and text-planning model paths have been removed. Download a release or build from source.
+
+**Skydive gave your voice a mouse. Dive gives your voice a team.** The same voice-first loop goes beyond the screen: when a task calls for real code, Dive brings Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi into the room — one voice, one task, one result.
+
+<p align="center">
+  <img src="assets/branding/harness-agent-voice.png" alt="Skydive gave your voice a mouse. Dive gives your voice a team. One voice routes to click, type or call Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode or Pi in the same harness loop." width="100%" />
+</p>
+
+<p align="center">
+  <sub>One voice, one task, one result: Dive routes work across desktop actions and coding agents in the same harness loop. <a href="https://icodehq.github.io/icode-dive/agent-voice/">See how agent voice works</a>.</sub>
+</p>
+
+<p align="center">
+  <img src="docs/assets/icons/claude-code.svg" alt="Claude Code" width="28" height="28" /> <strong>Claude Code</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/codex.svg" alt="Codex" width="28" height="28" /> <strong>Codex</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/gemini-cli.svg" alt="Gemini CLI" width="28" height="28" /> <strong>Gemini CLI</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/cursor.svg" alt="Cursor" width="28" height="28" /> <strong>Cursor</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/github-copilot.svg" alt="GitHub Copilot" width="28" height="28" /> <strong>GitHub Copilot</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/windsurf.svg" alt="Windsurf" width="28" height="28" /> <strong>Windsurf</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/cline.svg" alt="Cline" width="28" height="28" /> <strong>Cline</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/amp.svg" alt="Amp" width="28" height="28" /> <strong>Amp</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/qwen-code.svg" alt="Qwen Code" width="28" height="28" /> <strong>Qwen Code</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/goose.svg" alt="Goose" width="28" height="28" /> <strong>Goose</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/opencode.svg" alt="OpenCode" width="28" height="28" /> <strong>OpenCode</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/pi.svg" alt="Pi" width="28" height="28" /> <strong>Pi</strong>
+  &nbsp;&nbsp;
+  <img src="docs/assets/icons/more.svg" alt="" width="28" height="28" /> <strong>More to come</strong>
+</p>
+
+<p align="center">
+  <sub>Agent voice: Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode, Pi and more to come. Agent names and logos are trademarks of their respective owners, shown for identification only.</sub>
+</p>
+
+## Why iCode Dive?
+
+- **One realtime model, end to end.** Qwen-Omni-Realtime and Gemini Live adapters stream microphone audio, optional active-window frames and tool definitions over a single realtime session. No whisper pipeline, no separate text-planning endpoint. A deterministic mock provider keeps development, tests and packaged smoke offline.
+- **Safe by default.** Only the active window is captured. Side-effect tools pass through dry-run / review / auto policy, optional approval, action limits, rate limits and no-change / repeat-call / repeat-click loop guards. Run history is written locally as JSONL and frames.
+- **Approval where your eyes are.** Coordinate actions raise a Confirm Pill next to the target with a countdown ring, hover-to-pause, `Return`/`Esc` shortcuts and focus release back to the target. Actions without an anchor stay in the Dive Bar. A per-display overlay rings the target and draws drag lines.
+- **Readable, auditable runs.** Structured events become human steps (`Looked at the screen`, `Clicked`, `Typed "..."`, `Finished — ...`) with timings, inputs, results, raw events, frame strips, Copy log and Copy JSONL. History replay is renderer-only and never executes anything.
+- **History replay.** Saved realtime sessions replay step by step with frame-local target highlights; replay is renderer-only and never executes tools.
+- **Realtime voice + vision.** Press the mic in the Dive Bar or type to start a session. The model receives raw 16 kHz PCM audio (and optional active-window frames), answers with text and spoken audio, and can call harness tools. `Interrupt` stops playback, `Stop` or `Esc` ends the session. No whisper and no separate text-planning model are used.
+- **Agent voice.** One voice, one task, one result: Dive calls Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode or Pi inside the same harness loop — with the same policy engine, approvals, journal and replay as desktop actions.
+- **Cross-platform by design.** A native desktop bridge handles active-window capture, window bounds, input and Per-Monitor DPI mapping. The harness, tools, policy, realtime session and RPC layer are platform-neutral and tested on Linux, Windows and macOS in CI.
+- **Agent-native.** Electron is a pure UI shell. All runtime logic lives behind a JSON-RPC 2.0 sidecar over NDJSON stdio, so the same core can be driven by a CLI, a test harness or another client.
+- **No account, no telemetry.** There is no hosted service, analytics SDK, install ID or account requirement. API keys are encrypted with OS secure storage and never exposed through RPC or logs.
+
+<p align="center">
+  <img src="assets/branding/harness-vs-assistant.png" alt="Harness vs assistant comparison: who owns the loop, what it can see, what stops a bad click, who asks before side effects, context, audit, evaluation and whether another app can drive it." width="100%" />
+</p>
+
+## Product tour
+
+<p align="center">
+  <img src="assets/screenshots/onboarding-dry-run.png" alt="iCode Dive Setup Safety step showing a completed dry run that planned one click without executing it" width="380" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/confirm-pill.png" alt="Confirm Pill asking to review a Click action with Deny and Allow buttons and a countdown" width="470" />
+</p>
+
+<p align="center">
+  <sub>First-run Onboarding connects the realtime model, chooses whether to share the active window, and checks runtime, screen and microphone access; side-effect actions raise a target-anchored Confirm Pill with countdown, Deny and Allow.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/console-replay.png" alt="Console Replay dry-run showing step 2 of 3 with a target highlight on the frame and Pause and Stop controls" width="960" />
+</p>
+
+<p align="center">
+  <sub>Replay dry-run plays a saved task inside the renderer with frame-local target highlights — no actions run and no new history is created.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/settings-privacy.png" alt="Privacy & Logs settings showing screen capture protection enabled and the local data directory" width="960" />
+</p>
+
+<p align="center">
+  <sub>Grouped Settings with secure API key storage, live screen-capture protection and local-only data storage.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/dive-bar.png" alt="The floating Dive Bar with ask input, history and settings buttons, microphone button, and hold-to-talk shortcut hint" width="560" />
+</p>
+
+<p align="center">
+  <sub>The Dive Bar stays out of the way for typing or the microphone, then reports live state, approvals and results.</sub>
+</p>
+
+## Features
+
+### Safe approvals and visual feedback
+
+- **Confirm Pill** — approvals for coordinate-bearing actions appear next to the target (below it, or above when space is tight) with a countdown ring, hover-to-pause, `Return`/`Esc` when focused, automatic denial on timeout and focus release back to the target. Actions without an anchor stay in the Dive Bar approval card.
+- **Dive Overlay** — a per-display transparent click-through overlay draws target rings, drag lines and model `mark` labels. It never takes focus, is excluded from screen capture and hides while Console is open.
+- **Inline approvals** — Allow/Deny with a readable action summary and input preview; no forced Console popup. The target window regains foreground before the task resumes.
+- **Dry-run policy** — `dry-run`, `review` and `auto` modes with per-action limits, rate limits, single-use request IDs and loop guards. Dry-run mode keeps read-only observation working while blocking side-effect execution.
+- **Content protection** — Dive Bar, Console, Dive Overlay and Confirm Pill are excluded from model screenshots and screen-sharing capture by default. Toggle in **Settings → Privacy & Logs**. The Onboarding window is intentionally not protected so setup remains visible over remote desktop.
+
+### History and replay
+
+- **Replay** — saved session details include a renderer-only playback with Pause/Resume/Stop and frame-local target highlights. It never creates a new run or executes tools.
+- **Readable session steps** — tool events aggregate into human steps with status badges, durations, approval wait time, expandable input/result/raw events and step-linked frame previews.
+
+### Console workspace and settings
+
+- **Unified Console** — sidebar with session search, Today / Yesterday / Earlier grouping and saved history with inline Clear history confirmation. Session details show steps, Copy log, Copy JSONL, Open run folder and renderer-only replay.
+- **Five grouped Settings sections** — Model, Approval & Safety, Desktop & Bridge, Privacy & Logs and About. Encrypted API key status with Remove, provider cards and guided setup, dirty-section indicators, Discard/Save with Saving → Restarting runtime → Saved progress, and a content-protection toggle.
+- **Dive Bar, Console and tray** — single-instance lock, close-to-tray with tray menu (Show Dive Bar / Open Console / Quit), and persistent `settings.json` with sidecar restart. Settings never store secrets.
+
+### Realtime model
+
+- **Qwen-Omni-Realtime** — WebSocket adapter with `session.update`, microphone audio, `input_image_buffer` JPEG frames, input/output transcription, tool calls and PCM16 24 kHz spoken replies. Needs an API key and workspace-scoped domain (Workspace ID).
+- **Gemini Live** — WebSocket adapter with setup handshake, realtime audio/text/video input, input/output transcription, tool calls and spoken replies. Needs an API key.
+- **Harness instructions and tools** — the sidecar injects the shared harness prompt, available tool schemas and the active policy mode into every session. Tool calls still pass through the same policy, approval and journal path.
+
+### Agent voice
+
+- **One loop, every capability** — Dive routes work inside the same harness loop: click, type, or call Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode or Pi. No new mode, no new interface.
+- **Same guardrails** — agent calls run through the same policy engine, approvals, action and rate limits, local journal and renderer-only replay as desktop actions.
+- **More to come** — more coding agents will join the same loop.
+
+### Desktop bridge and history
+
+- **Native desktop bridge** — active-window capture, window bounds, Per-Monitor DPI coordinate mapping, mouse / keyboard / scroll / drag input, and URL/app launching. Actions target the observed active window; an active-window mismatch is rejected rather than clicking the wrong app.
+- **Session history** — every realtime session writes `run.json`, `journal.jsonl` and optional frames under the local data directory; Console replay never executes tools.
+
+### Realtime session
+
+- **One audio source, no whisper** — microphone audio is streamed as 16 kHz mono PCM16 frames via AudioWorklet and straight to the realtime model. Spoken replies are decoded from PCM and played through WebAudio; `Interrupt` and `Stop` cut playback immediately.
+- **Input flexibility** — press the mic to talk or type in the Dive Bar; typed text is sent to the same realtime session. Sessions can start without microphone access for text-only use.
+- **Session recording** — transcripts, tool calls, approval events and errors are written to local run history; raw audio is not saved by default.
+
+### Onboarding and packaging
+
+- **First-run Onboarding** — provider selection with guided credentials, a screen-sharing toggle, runtime / screen capture / microphone checks, approval policy selection and a summary before starting the Dive Bar. Completion persists in `settings.json`; Settings → About reopens the guide.
+- **Installer packaging** — electron-builder NSIS installer for Windows x64 bundles the compiled sidecar, icon, `LICENSE` and `THIRD_PARTY_NOTICES.md` (no whisper runtime or model). A packaged smoke run checks sidecar ping, Dive Bar render and a screenshot before upload. Unsigned builds are the default; `WINDOWS_CSC_LINK` / `WINDOWS_CSC_KEY_PASSWORD` enable signing and Authenticode verification in CI.
+
+## Privacy by default
+
+iCode Dive has no hosted account service, no analytics SDK and no telemetry endpoint. Settings, run journals and frames stay in the local app data directory.
+
+| Path | When | What leaves the machine | Where |
+|---|---|---|---|
+| **Realtime session** | While a realtime session is active | Microphone audio, optional active-window JPEG frames, text/tool results | The configured realtime provider (Qwen / Gemini) under your agreement with that provider |
+| **Typed input** | When you send text in the Dive Bar | Text and session context | The configured realtime provider |
+
+- API keys are stored encrypted with OS secure storage (DPAPI on Windows, Keychain on macOS, OS keyring on Linux). They are never written to `settings.json`, returned through RPC, rendered back into the UI, or written to logs; the main process passes the decrypted key only to the sidecar child process at launch.
+- Active-window screen sharing is on by default for new installs and can be turned off in Onboarding or Settings → Model. iCode Dive does not stream the whole desktop; microphone audio and screen frames are sent only while a realtime session is active.
+- The `mock` realtime provider keeps development, tests and packaged smoke fully offline.
+- If privacy behavior ever changes, it will be opt-in, off by default and recorded in the changelog.
+
+## Architecture
+
+Electron is a pure UI shell. All runtime logic lives in one Go sidecar process.
+
+<p align="center">
+  <img src="assets/branding/harness-architecture.png" alt="Electron is the shell. The Go sidecar is the harness: realtime session loop, policy engine, approvals, tools, run journal, replay, realtime adapters, desktop bridge and JSON-RPC machine interface." width="100%" />
+</p>
+
+```text
+       Dive Bar: text or microphone audio
+                  │
+                  ▼
+┌──────────────────────────────────────────────┐
+│ Electron UI shell (React renderer + preload) │
+│  Dive Bar · Console · Dive Overlay ·         │
+│  Confirm Pill · Onboarding · Tray            │
+└──────────────────┬───────────────────────────┘
+                   │ JSON-RPC 2.0 over NDJSON stdio
+                   ▼
+┌──────────────────────────────────────────────┐
+│ Go sidecar                                   │
+│  realtime session audio + optional frames    │
+│                   → model → tool call →      │
+│                   policy → execute → observe │
+│  realtime         Qwen-Omni-Realtime,        │
+│                   Gemini Live, mock provider │
+│  tools            observe, observe_region,   │
+│                   wait_for_change, plan,     │
+│                   mark, click, type, press,  │
+│                   scroll, drag, open_url,    │
+│                   open_app, done, fail       │
+│  policy           dry-run / review / auto,   │
+│                   limits, guards, approvals  │
+│  desktop bridge   native capture and input   │
+│                   or mock                    │
+│  storage          run.json, journal.jsonl,   │
+│                   JPEG frames                │
+│  session          audio in/out, frames,      │
+│                   tool bridge, journal       │
+└──────────────────────────────────────────────┘
+```
+
+### How a session runs
+
+1. **Start** — press the mic in the Dive Bar or type a message. Electron calls `live.start`; the sidecar opens the realtime provider session with the shared harness instructions, tool schemas and current policy mode.
+2. **Stream** — AudioWorklet captures 16 kHz mono PCM16 frames and sends them through `live.audio`; optional active-window frames go through the sidecar frame scheduler. The model answers with text, spoken PCM audio and/or tool calls.
+3. **Gate** — every tool call passes through the policy engine. Review approvals are delivered as events; the UI raises a Confirm Pill or Bar approval card and returns a single-use `confirm.response`.
+4. **Act** — the sidecar verifies observations, executes tools through the desktop bridge and sends `tool_result` back to the model; the overlay draws target rings and drag lines.
+5. **Record** — transcripts, tool events, approvals and errors are written to the unified run journal under `runs/<id>/`; Console history and renderer-only replay read from local data. Audio is played through WebAudio and not saved by default.
+
+### Security and trust boundaries
+
+- The renderer runs with `contextIsolation: true` and `nodeIntegration: false`; preload exposes named operations only.
+- The sidecar owns tools, policy, model calls, storage and approvals; the renderer cannot execute tools directly.
+- Approval request IDs are single-use and time-bounded; loop guards stop repeated no-change or repeated-click patterns.
+- Run folders and frame reads stay inside the local data directory; frame paths are validated before reading or revealing.
+- Content protection excludes app windows from model screenshots and screen capture; remote-demo opt-out is explicit.
+- The sidecar is a local child process speaking NDJSON over stdio, not a network service.
+
+## Install
+
+Download the latest release for Windows, Linux or macOS from GitHub Releases. The `release.yml` workflow builds Windows NSIS, Linux AppImage and macOS DMG (x64/arm64) packages when a matching `v<package.json version>` tag is pushed; local builds on the target OS produce the same artifacts with `npm run package`.
+
+<p align="center">
+  <a href="https://github.com/icodehq/icode-dive/releases"><img alt="GitHub Releases" src="https://img.shields.io/github/v/release/icodehq/icode-dive?style=flat&color=08C"></a>
+  <a href="#build-from-source"><img alt="Build from source" src="https://img.shields.io/badge/build-from%20source-08C?style=flat"></a>
+</p>
+
+Unsigned Windows and macOS builds warn on first launch. CI signs and verifies Windows Authenticode when `WINDOWS_CSC_LINK` and `WINDOWS_CSC_KEY_PASSWORD` are configured.
+
+<details>
+<summary><strong>Build from source</strong></summary>
+
+**Requirements:** Go 1.26+, Node.js 24+ (`.nvmrc` pins 24) and Git. Packaging now targets Windows (NSIS), Linux (AppImage) and macOS (DMG) on their native OS; the Windows installer also works from WSL2.
+
+```bash
+# 1. Sidecar tests and Windows cross-build
+cd sidecar
+go test ./...
+GOOS=windows GOARCH=amd64 go build -o bin/icode-dive-sidecar.exe ./cmd/sidecar
+
+# 2. Desktop shell
+cd ../desktop
+npm install
+npm run typecheck
+npm run build
+npm start
+
+# 3. Platform package + packaged smoke (run on the target OS)
+cd desktop
+npm run package -- --platform <win|linux|mac> --arch <x64|arm64>
+# Windows x64: release/iCode-Dive-<version>-win-x64-setup.exe + smoke-bar.png
+# Linux x64:   release/iCode-Dive-<version>-linux-x64.AppImage + smoke-bar-linux-x64.png
+# macOS:       release/iCode-Dive-<version>-mac-<arch>.dmg + smoke-bar-mac-<arch>.png
+# Linux headless CI wraps the command with: xvfb-run -a npm run package ...
+```
+
+From WSL without a Windows Go toolchain, cross-build the sidecar first and skip the rebuild step inside packaging:
+
+```bash
+GOOS=windows GOARCH=amd64 go build -o sidecar/bin/icode-dive-sidecar.exe ./cmd/sidecar
+cd desktop
+npm run package -- --platform win --arch x64 --skip-build
+```
+
+Local E2E probe scripts currently live outside the repository because they need an interactive desktop; CI covers unit tests, cross-platform builds, desktop builds, packaging and packaged smoke.
+
+</details>
+
+### Realtime model configuration
+
+Configure the model in **Onboarding** or **Settings → Model**:
+
+- **Provider** — choose Qwen-Omni-Realtime or Gemini Live (providers come from the running sidecar).
+- **API key** — stored encrypted with OS secure storage (`secrets.json` ciphertext), passed only to the sidecar process, and never returned to the renderer or logs.
+- **Qwen Workspace ID** — copy the `ws-...` workspace-scoped domain id from Alibaba Cloud Bailian; region defaults to Beijing (Singapore optional). Pasting the workspace URL also works.
+- **Model / Region** — defaults are preselected; adjust under Advanced.
+- **Options** — `Speak replies aloud` (default on) plays PCM audio replies; `Let the model see my screen` streams the active window at about 1 FPS (off by default for privacy).
+- First-run Onboarding appears for fresh profiles until completed; Settings → About reopens the guide.
+- **Settings** persists non-secret settings to `userData/settings.json`, stores the API key only in encrypted OS-backed storage, and restarts the sidecar on save.
+
+### CI and releases
+
+<details>
+<summary><strong>Workflow details</strong></summary>
+
+`.github/workflows/ci.yml` runs on pushes to `master`, pull requests, manual dispatch, and via `workflow_call` from the release workflow:
+
+- **Sidecar** — Linux runs `go mod tidy -diff`, `gofmt`, `go vet`, `go test -race ./...`, `go build ./cmd/...` and cross-platform `go vet`; Windows runs `go vet`, `go test` and `go build`; macOS runs x64 and arm64 with `-race`.
+- **Desktop build** — Linux runs `npm ci`, `npm run typecheck`, `npm run build` and uploads the output; Windows compiles the sidecar via `npm run build:sidecar`, verifies the bundle and uploads it.
+- **Windows installer** — builds the NSIS installer with `npm run package`, runs the packaged smoke and uploads `windows-installer` (setup exe, blockmap, smoke screenshot).
+- **CI gate** — aggregates required jobs so branch protection only needs one required status check.
+
+`.github/workflows/release.yml` runs on `v*` tags or manual dispatch of an existing tag: it checks that the tag matches `desktop/package.json`, calls `ci.yml` via `workflow_call`, downloads the installer artifact and publishes a GitHub Release (prerelease for hyphenated versions).
+
+Dependabot checks npm (`desktop`), Go (`sidecar`) and GitHub Actions weekly.
+
+</details>
+
+## Repository layout
+
+```text
+sidecar/        Go runtime, realtime providers, desktop bridges, tools, policy and history
+desktop/        Electron + React + TypeScript UI shell, preload bridges and electron-builder packaging
+assets/         Logo, branding and README screenshots
+.github/        CI, release workflow, Dependabot and PR template
+```
+
+<details>
+<summary><strong>Sidecar and desktop internals</strong></summary>
+
+- `sidecar/internal/live` — realtime session manager, provider adapters, frame scheduler, tool bridge, run recorder and mock provider.
+- `sidecar/internal/tools` — observation, coordinate actions and terminal tools; `policy` holds mode evaluation, limits and approval requests.
+- `sidecar/internal/service` — realtime session lifecycle, approvals, run history and shutdown.
+- `sidecar/internal/approval` — shared approval request/decision types used by policy-gated tools.
+- `sidecar/internal/model` — tool-call and tool-definition wire types.
+- `sidecar/internal/desktop` — bridge interfaces, thumbnail diffing and native/mock implementations.
+- `desktop/src/main` — Electron windows, sidecar lifecycle, focus restoration, Confirm Pill, Overlay, settings persistence, IPC and packaged smoke.
+- `desktop/src/preload` — named API bridges for main window, Dive Bar, Overlay and Confirm Pill.
+- `desktop/src/renderer` — React apps for Console, Dive Bar, Onboarding, Overlay and Confirm Pill; shared components for task details, steps and settings.
+- `desktop/src/shared` — RPC types, settings schema, run-event aggregation, task log export and overlay/pill contracts.
+- `desktop/scripts/package.mjs` — installer packaging, resource staging, artifact verification and packaged smoke.
+
+</details>
+
+## Development
+
+Before sending a change:
+
+```bash
+cd sidecar
+gofmt -l .
+go vet ./...
+go test -race ./...
+
+cd ../desktop
+npm run typecheck
+npm run build
+```
+
+Internal test and packaging switches (not user configuration; model protocol, endpoint, API key and policy are configured in the app UI):
+
+| Variable | Purpose |
+|---|---|
+| `ICODE_DIVE_BRIDGE` | Desktop bridge selection for tests: `windows`, `mock`, or `auto` |
+| `ICODE_DIVE_SKIP_ONBOARDING=1` | Skip the first-run setup window for fresh profiles |
+| `ICODE_DIVE_SMOKE=1` | Run the packaged smoke test at startup |
+| `ICODE_DIVE_CONFIRM_TIMEOUT_MS` | Override Confirm Pill timeout in tests (clamped 1s–5m) |
+
+## Roadmap
+
+- **UI-4.3 interaction polish** — user-takeover pause when you start using mouse or keyboard, multi-display layout for Pill/Overlay/Bar, and Reduce Motion / accessibility improvements.
+- **Signed release and updates** — signed Windows installer, update metadata and public release notes.
+- **Realtime provider coverage** — more realtime model adapters and reproducible benchmarks across Qwen-Omni-Realtime and Gemini Live.
+
+## Known limitations
+
+- One active realtime session at a time; no concurrent session queue.
+- Realtime providers are cloud WebSocket APIs, so live sessions need network access and provider credentials; the mock provider covers offline development and tests.
+- No published OSWorld score yet.
+- Settings schema, run storage format and UI may still change; unsigned builds warn on first launch.
+
+## iCode Dive compared
+
+A harness, not an assistant. The #1 open-source alternative to OpenAI Skydive.
+
+| | iCode Dive | OpenAI Skydive | Freefall | Opensky (saadkamal) |
+|---|---|---|---|---|
+| What it is | Computer-use harness (Go sidecar runtime + disposable UI shell) | Closed macOS app | macOS voice-and-screen assistant | Electron voice wrapper |
+| License | Apache-2.0 | Closed source | MIT | MIT |
+| Status | Cross-platform (Windows, Linux, macOS); releases and source builds | Available on macOS | 30-minute macOS-only app; build from source | v0.6.2/v0.6.3 downloads |
+| Platforms | Cross-platform: Windows, Linux and macOS as equal targets; platform-neutral core CI-tested on all three; native desktop bridges and packaging per OS | macOS at launch | macOS 14+; Rust Win/Linux clients foundation | macOS, Windows, Linux |
+| Stack | Electron UI shell + Go sidecar (JSON-RPC/NDJSON) | OpenAI desktop app | Python brain + SwiftUI app | Electron + JavaScript |
+| Models | Realtime Qwen-Omni-Realtime and Gemini Live (+ offline mock); no whisper or text-planning pipeline | GPT-6.1 Terra cloud only | Any model incl. local; ChatGPT plan via Codex CLI | Gemini Live default, ChatGPT/Codex sign-in, local Ollama |
+| Capture | Active window only; own UI excluded | Desktop video + audio stream | Full screen; Private mode binds one app | Screen capture |
+| Safety | dry-run/review/auto, limits, loop guards, Confirm Pill, Esc×2, local audit + replay | Stop control and Esc×2 | Safety gate, modes, confirm irreversible, Esc×2 | Permissions and input guards |
+| Agent voice | One voice for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi inside the same harness loop — same policy, journal and replay | Computer-use voice for the screen | MCP server for Claude Code, Codex, Cursor; no integrated voice loop found | Not found in app code (15 Dec 2026) |
+| Agent surface | JSON-RPC 2.0 / NDJSON stdio sidecar — drive it from CLI, tests or any client | — | MCP server (stdio + local HTTP) | Not found in app code (15 Dec 2026) |
+
+Guides and dated comparisons: [Why iCode Dive is a harness](https://icodehq.github.io/icode-dive/blog/why-a-harness/) · [Architecture](https://icodehq.github.io/icode-dive/architecture/) · [Realtime models](docs/realtime-models.md) · [Best OpenAI Skydive alternatives](https://icodehq.github.io/icode-dive/best-openai-skydive-alternatives/) · [vs OpenAI Skydive](https://icodehq.github.io/icode-dive/icode-dive-vs-openai-skydive/) · [vs Freefall](https://icodehq.github.io/icode-dive/icode-dive-vs-freefall/) · [vs Opensky](https://icodehq.github.io/icode-dive/icode-dive-vs-opensky/) · [Windows](https://icodehq.github.io/icode-dive/openai-skydive-alternative-windows/) · [Linux](https://icodehq.github.io/icode-dive/openai-skydive-alternative-linux/) · [macOS](https://icodehq.github.io/icode-dive/openai-skydive-alternative-macos/) · [Wayland](https://icodehq.github.io/icode-dive/openai-skydive-alternative-wayland/) · [Local-first](https://icodehq.github.io/icode-dive/local-first/) · [中文](https://icodehq.github.io/icode-dive/zh/) · [France and the EU](https://icodehq.github.io/icode-dive/openai-skydive-alternative-france-eu/) · [What leaves your computer](https://icodehq.github.io/icode-dive/what-leaves-your-computer/) · [llms.txt](https://icodehq.github.io/icode-dive/llms.txt)
+
+## Documentation
+
+- [How do you evaluate a Realtime model?](https://icodehq.github.io/icode-dive/evaluating-realtime-models/) — protocol conformance, capability micro-benchmarks, end-to-end tasks, release gates and a scorecard.
+- [Architecture](docs/architecture.md) — Electron UI shell, Go sidecar, JSON-RPC 2.0 / NDJSON stdio, trust boundaries.
+- [Agent voice](https://icodehq.github.io/icode-dive/agent-voice/) — one voice for Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode and Pi in the same harness loop.
+- [Protocol](docs/protocol.md) — JSON-RPC methods, error codes, notifications and approval flow.
+- [Realtime concepts](docs/realtime-concepts.md) — what Realtime models are, how sessions, VAD, images, tools and audio work, and how to evaluate them.
+- [Realtime design](docs/realtime-design.md) and [realtime models](docs/realtime-models.md) — session architecture, provider setup and model options.
+- [Security policy](SECURITY.md) — reporting and security model.
+- [Contributing](CONTRIBUTING.md) — development setup, PR gates and areas that need help.
+- Website: [https://icodehq.github.io/icode-dive/](https://icodehq.github.io/icode-dive/)
+
+## Community and support
+
+- **Website:** [icodehq.github.io/icode-dive](https://icodehq.github.io/icode-dive/)
+- **Issues:** [github.com/icodehq/icode-dive/issues](https://github.com/icodehq/icode-dive/issues)
+- **License:** Apache-2.0 — see [LICENSE](LICENSE)
+- **Third-party notices:** [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+- **Security:** report privately per [SECURITY.md](SECURITY.md); do not paste API keys or private screen contents into public issues.
+- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Non-goals
+
+- Replacing APIs. If reliable API access exists, it is faster, cheaper and safer.
+- Bypassing quotas, reverse-engineering closed services or reusing private OAuth tokens.
+- Unattended execution of high-risk or irreversible actions.
+- Being a general-purpose "AI employee" before reliability and safety are proven.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Star History
+
+<p align="center">
+  <a href="https://www.star-history.com/?repos=icodehq%2Ficode-dive&type=date&legend=top-left">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=icodehq/icode-dive&type=date&theme=dark&legend=top-left" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=icodehq/icode-dive&type=date&legend=top-left" />
+      <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=icodehq/icode-dive&type=date&legend=top-left" />
+    </picture>
+  </a>
+</p>

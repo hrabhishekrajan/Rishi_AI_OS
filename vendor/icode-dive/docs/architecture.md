@@ -1,0 +1,142 @@
+# iCode Dive architecture
+
+iCode Dive is a realtime-only computer-use harness. One realtime model
+(Qwen-Omni-Realtime or Gemini Live) handles microphone audio, spoken replies,
+optional active-window frames and tool calls in a single session. Electron is
+only a UI shell; the runtime lives in one Go sidecar. The boundary between them
+is JSON-RPC 2.0 over NDJSON stdio.
+
+```text
+       Dive Bar: text or 16 kHz microphone audio
+                  │
+                  ▼
+┌──────────────────────────────────────────────┐
+│ Electron UI shell (React renderer + preload) │
+│  Dive Bar · Console · Dive Overlay ·         │
+│  Confirm Pill · Onboarding · Tray            │
+└──────────────────┬───────────────────────────┘
+                   │ JSON-RPC 2.0 over NDJSON stdio
+                   ▼
+┌──────────────────────────────────────────────┐
+│ Go sidecar                                   │
+│  live manager       session, audio, frames,  │
+│                     events, runtime recorder │
+│  model adapters     Qwen-Omni-Realtime,      │
+│                     Gemini Live, mock        │
+│  tool bridge        tool call → policy →     │
+│                     execute → tool result    │
+│  tools              observe, observe_region, │
+│                     wait_for_change, plan,   │
+│                     mark, click, type, press,│
+│                     scroll, drag, open_url,  │
+│                     open_app, done, fail     │
+│  policy             dry-run / review / auto, │
+│                     limits, guards, approvals│
+│  desktop bridge     native capture and input │
+│                     or mock                  │
+│  storage            run.json, journal.jsonl, │
+│                     JPEG frames              │
+└──────────────────────────────────────────────┘
+```
+
+## Components
+
+### Electron UI shell (`desktop/`)
+
+- React + TypeScript renderer (`desktop/src/renderer`), main process
+  (`desktop/src/main`) and named preload bridges (`desktop/src/preload`).
+- Owns windows, the Dive Bar, Console workspace, Dive Overlay, Confirm Pill,
+  first-run Onboarding and the tray.
+- `contextIsolation: true`, `nodeIntegration: false`; the renderer cannot execute
+  tools or open provider sessions directly.
+- The Dive Bar starts voice sessions (AudioWorklet capture of 16 kHz PCM16 via
+  `live.audio`) or text-only sessions, plays model audio with WebAudio, and shows
+  live transcripts, tool status and inline approvals.
+- Focus is handed back to the target window before an approval resumes.
+- Own UI surfaces are excluded from model screenshots and screen capture by default
+  (Settings → Privacy & Logs).
+
+### Go sidecar (`sidecar/`)
+
+- `sidecar/internal/live` — realtime session manager, provider-neutral events,
+  frame scheduler, tool bridge, runtime recorder and offline mock provider.
+- `sidecar/internal/live/providers` — native WebSocket adapters for
+  Qwen-Omni-Realtime and Gemini Live, including audio, image frames, transcripts,
+  tool calls and error mapping. The Qwen adapter prepends a short silent PCM frame
+  before images when no recent audio was appended.
+- `sidecar/internal/live/media` — active-window screenshot capture/encoding helpers.
+- `sidecar/internal/tools` — observation, coordinate actions and terminal tools.
+- `sidecar/internal/policy` — dry-run / review / auto mode evaluation, limits,
+  loop guards and approval requests.
+- `sidecar/internal/approval` — shared request/decision/pending broker types used
+  by the service and live tool bridge.
+- `sidecar/internal/desktop` — bridge interfaces, thumbnail diffing, geometry and
+  native/mock implementations (Windows, Linux X11/XWayland, macOS).
+- `sidecar/internal/service` — `live.start` facade, shared harness instructions
+  and tool schemas, approvals, run history, window queries and shutdown.
+- `sidecar/internal/store` — run metadata, JSONL journal and frame storage.
+- `sidecar/internal/model` — tool-call and tool-definition wire types.
+- `sidecar/internal/rpc` — JSON-RPC 2.0 server/client types over NDJSON stdio.
+- `sidecar/cmd/sidecar` — process entry point, flags, provider registration and
+  RPC handlers.
+
+### Platform layers
+
+The Go harness, tools, policy, realtime adapters, storage and RPC layer are
+platform-neutral and CI-tested on Windows, Linux and macOS. Desktop bridges sit
+behind `sidecar/internal/desktop` interfaces; Windows, Linux and macOS are equal
+targets. Native bridges live in `internal/desktop/windows` (Win32),
+`internal/desktop/linux` (X11/XWayland via XTEST) and `internal/desktop/macos`
+(CoreGraphics/ApplicationServices). Packaging builds Windows NSIS, Linux AppImage
+and macOS DMG (x64 and arm64) artifacts in CI; native Wayland capture and input
+remain Linux bridge work.
+
+## How a session runs
+
+1. **Start** — press the mic in the Dive Bar for a voice session or submit text
+   for a text-only session. Electron calls `live.start`; the sidecar opens the
+   provider WebSocket with the shared harness instructions, tool schemas and the
+   active policy mode.
+2. **Stream** — voice sessions send 16 kHz mono PCM16 frames through `live.audio`;
+   typed text goes through `live.text`. When enabled, the frame scheduler captures
+   active-window JPEG frames (with its own FPS and size limits).
+3. **Respond** — the realtime model returns live input transcripts, text deltas,
+   PCM16 24 kHz spoken audio and/or tool calls over the same session. Interrupt
+   cancels playback/response; Stop or Esc closes the session.
+4. **Gate** — every tool call goes through the policy engine. Review approvals
+   are delivered as `approval_request` events; the UI raises a Confirm Pill or
+   Dive Bar approval card and returns a single-use `confirm.response`.
+5. **Act** — the tool bridge executes approved tools through the desktop bridge
+   and returns a `tool_result` to the model, which continues the same turn.
+6. **Record** — the runtime writes run metadata, transcripts, tool events,
+   approval events and errors to `runs/<id>/run.json` and `journal.jsonl`; Console
+   history and renderer-only replay read from local data. Raw audio is not saved
+   by default.
+
+## Security and trust boundaries
+
+- The renderer runs with `contextIsolation: true` and `nodeIntegration: false`;
+  preload exposes named operations only.
+- The sidecar owns tools, policy, provider sessions, storage and approvals; the
+  renderer cannot execute tools directly.
+- Approval request IDs are single-use and time-bounded; loop guards stop repeated
+  no-change or repeated-click patterns.
+- Run folders and frame reads stay inside the local data directory; frame paths
+  are validated before reading or revealing.
+- Content protection excludes app windows from model screenshots and screen
+  capture.
+- The sidecar is a local child process speaking NDJSON over stdio, not a network
+  service.
+- API keys are stored with OS secure storage and never written to settings, RPC
+  or logs; the main process passes the decrypted live key to the sidecar child
+  only through its environment at launch.
+
+See [SECURITY.md](../SECURITY.md) and
+[What leaves your computer](https://icodehq.github.io/icode-dive/what-leaves-your-computer/).
+
+## More
+
+- [Protocol reference](protocol.md)
+- [Realtime design](realtime-design.md)
+- [Realtime models](realtime-models.md)
+- [README](../README.md)

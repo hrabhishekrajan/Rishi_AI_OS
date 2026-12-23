@@ -1,0 +1,117 @@
+# iCode Dive sidecar protocol
+
+The Go sidecar is the runtime boundary. Clients — the Electron shell, a test
+harness or another agent — talk to it with **JSON-RPC 2.0 over NDJSON stdio**.
+Every frame is one JSON object followed by a newline on the sidecar's
+stdin/stdout. The sidecar does not open a network port.
+
+The wire types live in `sidecar/internal/rpc/protocol.go` and `server.go`.
+
+## Envelope
+
+Request:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"live.start","params":{"provider":"qwen","model":"qwen3.8-omni-flash-realtime","region":"cn-beijing","workspaceId":"ws-...","outputAudio":true,"video":{"enabled":false}}}
+```
+
+Response:
+
+```json
+{"jsonrpc":"2.0","id":1,"result":{"sessionId":"live_1","provider":"qwen","model":"qwen3.8-omni-flash-realtime","state":"connecting"}}
+```
+
+Error:
+
+```json
+{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"sessionId is required","data":{"code":"invalid_params"}}}
+```
+
+Notification (no `id`, server → client):
+
+```json
+{"jsonrpc":"2.0","method":"live.event","params":{"type":"state","sessionId":"live_1","state":"listening"}}
+```
+
+Standard JSON-RPC error codes are used (`-32700` parse error, `-32600` invalid
+request, `-32601` method not found, `-32602` invalid params, `-32603` internal error)
+plus application errors:
+
+| Code | Data `code` | Meaning |
+|---:|---|---|
+| `-32003` | `approval_not_found` | approval request not found or already resolved |
+| `-32006` | `run_not_found` | saved run not found |
+| `-32008` | `live_busy` | a realtime session is already active |
+| `-32009` | `live_not_found` | realtime session not found or provider unavailable |
+
+## Methods
+
+| Method | Purpose |
+|---|---|
+| `ping` | Liveness check for the sidecar process. |
+| `config.get` | Read non-secret configuration (version, bridge, policy) from the sidecar. |
+| `window.active` | Query the current active-window observation/bounds used by the desktop bridge. |
+| `window.focus` | Return focus to the target window before an approval resumes. |
+| `live.providers.list` | List registered realtime providers (`mock`, `qwen`, `gemini`), their models, regions and capabilities. |
+| `live.start` | Start a realtime session: `provider`, optional `model`, `region`, `workspaceId`, `instructions`, `vadMode`, `outputAudio`, `video` (`enabled`, `fps`, `maxWidth`, `quality`). The provider API key is read from the sidecar's `ICODE_DIVE_LIVE_API_KEY` environment variable. One active session at a time. |
+| `live.audio` | Append a microphone chunk to the active session: `sessionId`, `seq`, base64 16 kHz mono PCM16 `pcm`, `sampleRate`, `timestampMs`. |
+| `live.text` | Send typed user text to the active session: `sessionId`, `text`. Starts a model response in text-only sessions. |
+| `live.interrupt` | Interrupt the current model response/playback: `sessionId`. |
+| `live.stop` | End the active session and finalize the recorded run: `sessionId`. |
+| `confirm.response` | Answer an approval request by single-use request ID (`requestId`, `allow`). |
+| `runs.list` | List saved realtime runs from the local data directory. |
+| `runs.get` | Read one run's metadata, steps, journal and frame references. |
+| `runs.clear` | Clear saved run history (the active run is preserved). |
+
+## Server notifications
+
+| Notification | Purpose |
+|---|---|
+| `live.event` | Provider-neutral session events (see below). |
+
+### `live.event` types
+
+| Type | Payload highlights |
+|---|---|
+| `state` | `sessionId`, `state`: `connecting`, `ready`, `listening`, `speaking`, `thinking`, `acting`, `idle`, `closing`, `closed` |
+| `input_transcript` | `role`, `text`/`delta`, `final` |
+| `output_text` | `text`/`delta`, `final` |
+| `output_audio` | base64 `pcm` (PCM16 24 kHz), `sampleRate` |
+| `tool_call` | `callId`, `name`, `arguments` |
+| `tool_result` | `callId`, `name`, `ok`, `output`/`error` |
+| `approval_request` | `requestId`, `callId`, `name`, `reason`, `input` |
+| `turn_end` | `reason` |
+| `usage` | token/audio/image usage report |
+| `error` | `code` (`auth`, `quota`, `network`, `protocol`, `timeout`, `media`, `tool`, `connect`, `internal`), `message`, `retryable` |
+| `closed` | session closed; includes `reason` (for example `stopped`, `provider_error`, `closed`) |
+
+For a `tool_result`, the sidecar returns the execution result to the provider
+itself and the model continues the turn; clients receive the event for UI and
+journal purposes. The `confirm.response` RPC resolves an `approval_request` from
+the UI before the tool bridge runs the action.
+
+## Approvals
+
+A side-effect action in `review` mode raises an `approval_request` event with a
+request ID and readable action summary. The client answers with `confirm.response`
+once; the sidecar enforces single-use IDs and a timeout. In `auto` mode policy
+limits and loop guards still apply. In `dry-run` mode side-effect tools are
+blocked or planned without execution.
+
+## What is deliberately not in the protocol
+
+- No network listener, HTTP server or remote auth surface. The sidecar is a child
+  process over stdio.
+- No raw provider credentials in RPC responses. The live API key stays in OS secure
+  storage and is passed to the sidecar only through its process environment at
+  launch.
+- No arbitrary shell tool in the tool set. Tools are observation, coordinate
+  input, app/URL launch, wait/mark and done/fail.
+
+## Related
+
+- [Architecture](architecture.md)
+- [Realtime design](realtime-design.md)
+- [Realtime models](realtime-models.md)
+- [README · Realtime model configuration](../README.md#realtime-model-configuration)
+- [SECURITY.md](../SECURITY.md)

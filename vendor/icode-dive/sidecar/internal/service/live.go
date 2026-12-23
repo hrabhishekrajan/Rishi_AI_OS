@@ -1,0 +1,111 @@
+package service
+
+import (
+	"errors"
+	"strings"
+
+	"github.com/icodehq/icode-dive/sidecar/internal/live"
+)
+
+// LiveStopResult is returned by live.stop.
+type LiveStopResult struct {
+	OK        bool   `json:"ok"`
+	SessionID string `json:"sessionId,omitempty"`
+}
+
+// RegisterLiveAdapter adds a realtime provider adapter. Real providers are
+// registered at startup; tests register the mock adapter explicitly.
+func (s *Service) RegisterLiveAdapter(adapter live.Adapter) {
+	if s.live != nil {
+		s.live.RegisterAdapter(adapter)
+	}
+}
+
+func (s *Service) SetLiveSink(sink func(live.Event) error) {
+	if s.live != nil {
+		s.live.SetSink(sink)
+	}
+}
+
+func (s *Service) ListLiveProviders() []live.ProviderInfo {
+	if s.live == nil {
+		return nil
+	}
+	return s.live.ListProviders()
+}
+
+const defaultLiveInstructions = `You are iCode Dive, a voice-first computer-use harness.
+Listen to the user, look at shared screen frames when available, and use the provided tools when a desktop action is needed.
+Before acting, observe the active window and use coordinates from the latest frame.
+All side-effect actions go through the harness policy and may require user approval.
+Keep spoken replies short, natural and focused on the task. Use the user's language.`
+
+func (s *Service) StartLive(cfg live.Config) (live.StartResult, error) {
+	if s.live == nil {
+		return live.StartResult{}, &Error{Code: CodeLiveNotFound, Message: "realtime session is unavailable"}
+	}
+	if len(cfg.Tools) == 0 && s.registry != nil {
+		cfg.Tools = s.registry.Definitions()
+	}
+	if strings.TrimSpace(cfg.Instructions) == "" {
+		cfg.Instructions = defaultLiveInstructions + "\nCurrent policy mode: " + s.cfg.Policy + "."
+	}
+	if cfg.MaxDuration <= 0 {
+		cfg.MaxDuration = s.cfg.MaxDuration
+	}
+	result, err := s.live.Start(cfg)
+	if err != nil {
+		return live.StartResult{}, mapLiveError(err)
+	}
+	return result, nil
+}
+
+func (s *Service) AppendLiveAudio(sessionID string, seq int, pcm []byte, sampleRate int, timestampMs int64) error {
+	if s.live == nil {
+		return &Error{Code: CodeLiveNotFound, Message: "realtime session not found"}
+	}
+	return mapLiveError(s.live.AppendAudio(sessionID, seq, pcm, sampleRate, timestampMs))
+}
+
+func (s *Service) SendLiveText(sessionID, text string) error {
+	if s.live == nil {
+		return &Error{Code: CodeLiveNotFound, Message: "realtime session not found"}
+	}
+	return mapLiveError(s.live.SendText(sessionID, text))
+}
+
+func (s *Service) InterruptLive(sessionID string) error {
+	if s.live == nil {
+		return &Error{Code: CodeLiveNotFound, Message: "realtime session not found"}
+	}
+	return mapLiveError(s.live.Interrupt(sessionID))
+}
+
+func (s *Service) StopLive(sessionID string) (LiveStopResult, error) {
+	if s.live == nil {
+		if strings.TrimSpace(sessionID) == "" {
+			return LiveStopResult{OK: true}, nil
+		}
+		return LiveStopResult{}, &Error{Code: CodeLiveNotFound, Message: "realtime session not found"}
+	}
+	if err := mapLiveError(s.live.Stop(sessionID)); err != nil {
+		return LiveStopResult{}, err
+	}
+	return LiveStopResult{OK: true, SessionID: strings.TrimSpace(sessionID)}, nil
+}
+
+func mapLiveError(err error) error {
+	if err == nil {
+		return nil
+	}
+	switch {
+	case errors.Is(err, live.ErrBusy):
+		return &Error{Code: CodeLiveBusy, Message: "a realtime session is already active"}
+	case errors.Is(err, live.ErrNotFound):
+		return &Error{Code: CodeLiveNotFound, Message: "realtime session not found"}
+	case errors.Is(err, live.ErrInvalid):
+		return &Error{Code: CodeInvalidParams, Message: err.Error()}
+	default:
+		return err
+	}
+}
