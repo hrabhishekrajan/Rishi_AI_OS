@@ -180,6 +180,8 @@ The same runtime should support:
 - full installation on laptop or desktop;
 - headless server or VPS deployment.
 
+The Phase 4 prototype in `apps/portable` generates a reproducible image layout, persistence metadata, recovery metadata, and an optional ISO through `xorriso`. It does not flash devices or provide a bootable Rishi OS image yet.
+
 See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## 7. Commercial and fleet direction

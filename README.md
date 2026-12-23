@@ -87,6 +87,17 @@ python3 apps/workspace/cli.py --workspace . vault search beta
 
 See [apps/workspace/README.md](apps/workspace/README.md).
 
+## Portable image prototype
+
+The Phase 4 portable image prototype generates a reproducible layout and optional ISO:
+
+```sh
+python3 apps/portable/cli.py layout --output /tmp/rishi-image --profile portable
+python3 apps/portable/cli.py iso --output /tmp/rishi-image
+```
+
+See [apps/portable/README.md](apps/portable/README.md).
+
 ## Repository map
 
 ```text
@@ -108,6 +119,10 @@ README.md                 Project overview
     README.md              Workspace usage and safety
     workspace.py           Notes, vault, and project scaffolding
     cli.py                 Workspace CLI
+  portable/
+    README.md              Portable image usage and safety
+    image.py               Image layout and optional ISO builder
+    cli.py                 Portable image CLI
  agents/
   rishi-agent/
     README.md              rishi-agent worker contract and usage
@@ -118,6 +133,7 @@ README.md                 Project overview
   test_rishi_detect.py     Detector unit tests
   test_rishi_agent_runtime.py   rishi-agent runtime unit tests
   test_workspace.py             Workspace unit tests
+  test_portable_image.py        Portable image unit tests
 ```
 
 ## Roadmap

@@ -62,10 +62,20 @@ Remaining:
 
 ## Phase 4 — Portable image
 
-- Reproducible ISO/image build
-- Persistent USB storage
+Current increment:
+
+- Reproducible image layout and hash manifest
+- Persistence and recovery metadata
+- Optional xorriso ISO builder
+- Portable image unit tests
+
+Remaining:
+
+- Bootable Rishi OS image
+- Persistent USB mounting
 - Hardware compatibility testing
-- Recovery and rollback
+- Recovery and rollback testing
+- Safe device flashing with explicit confirmation
 
 ## Phase 5 — Commercial and fleet
 
