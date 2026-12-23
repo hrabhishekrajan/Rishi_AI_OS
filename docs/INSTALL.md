@@ -55,6 +55,8 @@ apps/desktop/dist/rishi-desktop-windows-x64.zip
 apps/desktop/dist/bundle-manifest.json
 ```
 
+Each package directory also contains `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and `LICENSING.md`.
+
 Run the launcher from its bundle directory:
 
 ```powershell
@@ -105,7 +107,7 @@ cd .\rishi-windows
 .\rishi-launcher.cmd capabilities
 ```
 
-The archive contains the executable, launcher, and usage notes at its root. No Bun installation is needed to run the extracted executable.
+The archive contains the executable, launcher, usage notes, license, and third-party notices at its root. No Bun installation is needed to run the extracted executable.
 
 ## Linux: build and run from source
 

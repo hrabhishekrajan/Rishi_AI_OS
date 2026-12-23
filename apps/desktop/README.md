@@ -17,6 +17,7 @@ The generated files are:
 - `dist/windows/rishi-desktop.exe` and `dist/windows/rishi-launcher.cmd`.
 - `dist/rishi-desktop-linux-x64.tar.gz` and `dist/rishi-desktop-windows-x64.zip`.
 - `dist/bundle-manifest.json` describing both packages.
+- Every package also includes `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and `LICENSING.md`.
 
 Each launcher resolves its executable relative to the bundle directory, so it can be launched from another working directory. CI smoke-tests the Linux launcher and validates both archives; running the Windows launcher requires a Windows host.
 

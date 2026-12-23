@@ -3,6 +3,7 @@ import {
   chmodSync,
   existsSync,
   mkdirSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -20,7 +21,15 @@ type BundlePackage = {
 };
 
 const desktopRoot = resolve(import.meta.dir, "..");
+const repositoryRoot = resolve(desktopRoot, "..", "..");
+const repositoryUrl = "https://github.com/hrabhishekrajan/Rishi_AI_OS/blob/main";
 const distRoot = join(desktopRoot, "dist");
+const packageDocuments = [
+  ["LICENSE", "LICENSE"],
+  ["NOTICE", "NOTICE"],
+  ["THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md"],
+  ["docs/LICENSING.md", "LICENSING.md"],
+] as const;
 const requestedPlatform = process.argv[2];
 if (
   requestedPlatform &&
@@ -53,6 +62,7 @@ Run ./rishi-launcher.sh [command] [args].
 The launcher resolves the executable relative to this directory.
 ONNX Runtime, OpenVINO, CPython, llama.cpp, and llamafile remain optional sidecars.
 This bundle launches the existing CLI; it is not a graphical installer.
+Rishi-original code is Apache-2.0. See LICENSE, NOTICE, and THIRD_PARTY_NOTICES.md.
 `;
 
 const windowsReadme = `Rishi AI OS desktop launcher (Windows x64)
@@ -61,6 +71,7 @@ Run rishi-launcher.cmd [command] [args].
 The launcher resolves the executable relative to this directory.
 ONNX Runtime, OpenVINO, CPython, llama.cpp, and llamafile remain optional sidecars.
 This bundle launches the existing CLI; it is not a signed graphical installer.
+Rishi-original code is Apache-2.0. See LICENSE, NOTICE, and THIRD_PARTY_NOTICES.md.
 `;
 
 const packages: BundlePackage[] = [
@@ -123,6 +134,13 @@ for (const pkg of packages) {
     pkg.platform === "linux" ? linuxReadme : windowsReadme,
     "utf8",
   );
+  for (const [source, target] of packageDocuments) {
+    const content = readFileSync(join(repositoryRoot, source), "utf8")
+      .replaceAll("](vendor/README.md)", `](${repositoryUrl}/vendor/README.md)`)
+      .replaceAll("](docs/LICENSING.md)", `](${repositoryUrl}/docs/LICENSING.md)`)
+      .replaceAll("](../vendor/README.md)", `](${repositoryUrl}/vendor/README.md)`);
+    writeFileSync(join(packageRoot, target), content, "utf8");
+  }
   if (pkg.platform === "linux") {
     chmodSync(join(packageRoot, pkg.executable), 0o755);
     chmodSync(join(packageRoot, pkg.launcher), 0o755);
@@ -143,11 +161,17 @@ writeFileSync(
 for (const pkg of packages) {
   const packageRoot = join(distRoot, pkg.directory);
   const archive = join(distRoot, pkg.archive);
+  const files = [
+    pkg.executable,
+    pkg.launcher,
+    "README.txt",
+    ...packageDocuments.map(([, target]) => target),
+  ];
   rmSync(archive, { force: true });
   if (pkg.platform === "linux") {
     run(
       "tar",
-      ["-czf", archive, pkg.executable, pkg.launcher, "README.txt"],
+      ["-czf", archive, ...files],
       packageRoot,
     );
   } else if (process.platform === "win32") {
@@ -163,7 +187,7 @@ for (const pkg of packages) {
   } else {
     run(
       "zip",
-      ["-q", archive, pkg.executable, pkg.launcher, "README.txt"],
+      ["-q", archive, ...files],
       packageRoot,
     );
   }
@@ -176,6 +200,7 @@ for (const pkg of packages) {
     join(packageRoot, pkg.executable),
     join(packageRoot, pkg.launcher),
     join(packageRoot, "README.txt"),
+    ...packageDocuments.map(([, target]) => join(packageRoot, target)),
     join(distRoot, pkg.archive),
   );
 }

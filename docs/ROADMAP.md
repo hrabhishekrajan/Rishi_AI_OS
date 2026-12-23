@@ -103,6 +103,7 @@ Current increment:
 - Security policy and pull request template
 - Production readiness checklist
 - Installation guide, FAQ, and third-party license inventory
+- Apache-2.0 license for Rishi-original code with third-party exceptions
 
 Remaining:
 

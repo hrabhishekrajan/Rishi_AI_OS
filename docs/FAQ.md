@@ -81,7 +81,7 @@ The current executable is not signed by a release signing process. Use only an o
 
 ### Is the whole repository open source?
 
-No repo-wide open-source license has been selected. The commercial licensing document is still a draft. Third-party components have their own licenses, which remain applicable regardless of the Rishi license decision.
+Rishi-original code is licensed under Apache-2.0; see `LICENSE` and `NOTICE`. Vendored and third-party components have their own licenses, which remain applicable and are not relicensed by the Rishi license.
 
 ### Can upstream FOSS names or license notices be removed or rebranded?
 
@@ -89,4 +89,4 @@ Not while distributing the upstream code in a way that violates its license. Ris
 
 ### Is this repository legally cleared for commercial distribution?
 
-Not yet. The repository provides a license inventory and release checklist, not a legal compliance certification. Complete the SBOM/dependency review, preserve notices and source obligations, choose the Rishi license deliberately, and obtain legal review before public or commercial distribution. See [docs/LICENSING.md](LICENSING.md).
+The Apache-2.0 license selection does not complete legal review or artifact-specific dependency review. Complete the SBOM/dependency review, preserve notices and source obligations, and obtain legal review before claiming a legally cleared commercial product. See [docs/LICENSING.md](LICENSING.md).

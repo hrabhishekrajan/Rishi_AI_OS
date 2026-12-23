@@ -13,4 +13,4 @@ Upstream notices may identify additional dependencies. Review the actual artifac
 
 The current desktop archives contain the Rishi executable, launcher, and README, not the `vendor/` source trees. The compiled executable still includes the Bun runtime, which requires artifact-specific review.
 
-No upstream license or notice has been removed or rebranded. Rishi branding applies to the original integration; upstream names and notices remain for attribution and license compliance.
+No upstream license or notice has been removed or rebranded. Rishi branding applies to the original integration; upstream names and notices remain for attribution and license compliance. Rishi-original code is Apache-2.0; see `LICENSE` and `NOTICE`, which do not relicense upstream code.

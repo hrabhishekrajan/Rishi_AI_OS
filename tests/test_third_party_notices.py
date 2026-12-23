@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class ThirdPartyNoticeTests(unittest.TestCase):
     def test_required_license_files_exist(self):
         required = [
+            "LICENSE",
+            "NOTICE",
             "THIRD_PARTY_NOTICES.md",
             "docs/LICENSING.md",
             "vendor/zx/LICENSE",
@@ -19,6 +21,13 @@ class ThirdPartyNoticeTests(unittest.TestCase):
         for relative in required:
             with self.subTest(path=relative):
                 self.assertTrue((ROOT / relative).is_file(), relative)
+
+    def test_rishi_original_license_is_apache(self):
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+        self.assertIn("Apache License", license_text)
+        self.assertIn("Copyright (c) 2026 hrabhishekrajan", license_text)
+        notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
+        self.assertIn("does not relicense upstream code", notice)
 
     def test_notice_index_covers_vendored_components(self):
         notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")

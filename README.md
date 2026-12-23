@@ -146,6 +146,8 @@ See [apps/api/README.md](apps/api/README.md) and [docs/MCP.md](docs/MCP.md).
 
 ```text
 README.md                 Project overview
+ LICENSE                   Apache-2.0 for Rishi-original code
+ NOTICE                    Copyright and license scope
  Makefile                  Repeatable check and test commands
  SECURITY.md               Security policy
  .github/
@@ -233,4 +235,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-No repo-wide open-source license has been selected yet. Third-party components retain their upstream licenses and notices. See [docs/LICENSING.md](docs/LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the inventory and distribution requirements; the commercial strategy remains a draft.
+Rishi-original code is licensed under the Apache License, Version 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Third-party components retain their upstream licenses and notices. See [docs/LICENSING.md](docs/LICENSING.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the inventory and distribution requirements; legal review and artifact-specific SBOM work remain release gates.
