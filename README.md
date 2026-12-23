@@ -109,10 +109,26 @@ python3 apps/fleet/cli.py --workspace . license check acme local-models
 
 See [apps/fleet/README.md](apps/fleet/README.md).
 
+## Production readiness
+
+Run the repeatable checks and tests locally:
+
+```sh
+make check
+make test
+```
+
+GitHub Actions runs the same checks on pushes and pull requests. See [docs/PRODUCTION.md](docs/PRODUCTION.md) and [SECURITY.md](SECURITY.md).
+
 ## Repository map
 
 ```text
 README.md                 Project overview
+ Makefile                  Repeatable check and test commands
+ SECURITY.md               Security policy
+ .github/
+  workflows/ci.yml         GitHub Actions CI
+  PULL_REQUEST_TEMPLATE.md Pull request checklist
  config/
   rishi-components.json   Bootstrap component catalog
   rishi-editions.json     Edition and entitlement policy
@@ -120,6 +136,7 @@ README.md                 Project overview
   ARCHITECTURE.md          System architecture and safety model
   BOOTSTRAP.md             Read-only detector usage and safety
   INTEGRATIONS.md          Unified model, memory, and deployment architecture
+  PRODUCTION.md            Production readiness checklist
   DEPLOYMENT.md            Hardware detection and deployment profiles
   ROADMAP.md               Phased implementation plan
   LICENSING.md             Draft commercial licensing strategy
