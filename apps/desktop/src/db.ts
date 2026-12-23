@@ -1,6 +1,7 @@
 import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { sanitizeTelemetry } from "./telemetry";
 
 export function openDatabase(dataDir: string): Database {
   mkdirSync(dataDir, { recursive: true });
@@ -73,7 +74,7 @@ export function addMessage(
 export function recordTelemetry(db: Database, event: string, data: unknown) {
   db.query("INSERT INTO telemetry(event, data) VALUES (?, ?)").run(
     event,
-    JSON.stringify(data),
+    JSON.stringify(sanitizeTelemetry(data)),
   );
 }
 
