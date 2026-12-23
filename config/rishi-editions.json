@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "editions": {
+    "community": {
+      "features": [
+        "local-workspace",
+        "local-models"
+      ]
+    },
+    "commercial": {
+      "features": [
+        "local-workspace",
+        "local-models",
+        "employee-workspaces",
+        "fleet-management",
+        "central-updates",
+        "support-backup"
+      ]
+    }
+  }
+}

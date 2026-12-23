@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is in the bootstrap, agent runtime, workspace, and portable image phases.
+This repository is in the bootstrap, agent runtime, workspace, portable image, and commercial fleet phases.
 
 - Keep changes focused and scoped.
 - Add tests for runtime behavior.

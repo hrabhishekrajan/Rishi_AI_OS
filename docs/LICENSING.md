@@ -15,3 +15,5 @@ Potential commercial features:
 - managed backup and cloud services.
 
 No open-source license has been selected in this initial commit. A license must be chosen deliberately before public release, and commercial terms should be reviewed separately.
+
+The Phase 5 prototype in `apps/fleet` provides local edition and entitlement policy records only. It does not implement real license signing or enforcement.

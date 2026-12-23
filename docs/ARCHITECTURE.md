@@ -196,6 +196,8 @@ A future commercial edition may add:
 
 The local runtime should remain usable without these services.
 
+The Phase 5 prototype in `apps/fleet` implements local tenant records, device inventory metadata, and edition-based entitlement checks. Real license enforcement, employee identity, centralized updates, and remote fleet management remain future work.
+
 See [LICENSING.md](LICENSING.md).
 
 ## 8. Unified rishi-agent deployable

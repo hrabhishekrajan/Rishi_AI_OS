@@ -98,12 +98,24 @@ python3 apps/portable/cli.py iso --output /tmp/rishi-image
 
 See [apps/portable/README.md](apps/portable/README.md).
 
+## Fleet and licensing prototype
+
+The Phase 5 prototype provides local tenant records, device inventory, and edition-based entitlement checks:
+
+```sh
+python3 apps/fleet/cli.py --workspace . tenant add "Acme" --edition community
+python3 apps/fleet/cli.py --workspace . license check acme local-models
+```
+
+See [apps/fleet/README.md](apps/fleet/README.md).
+
 ## Repository map
 
 ```text
 README.md                 Project overview
  config/
   rishi-components.json   Bootstrap component catalog
+  rishi-editions.json     Edition and entitlement policy
  docs/
   ARCHITECTURE.md          System architecture and safety model
   BOOTSTRAP.md             Read-only detector usage and safety
@@ -123,6 +135,10 @@ README.md                 Project overview
     README.md              Portable image usage and safety
     image.py               Image layout and optional ISO builder
     cli.py                 Portable image CLI
+  fleet/
+    README.md              Fleet and licensing usage and safety
+    fleet.py               Tenant, device, and entitlement records
+    cli.py                 Fleet CLI
  agents/
   rishi-agent/
     README.md              rishi-agent worker contract and usage
@@ -134,6 +150,7 @@ README.md                 Project overview
   test_rishi_agent_runtime.py   rishi-agent runtime unit tests
   test_workspace.py             Workspace unit tests
   test_portable_image.py        Portable image unit tests
+  test_fleet.py                 Fleet and entitlement unit tests
 ```
 
 ## Roadmap
