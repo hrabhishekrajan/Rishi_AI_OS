@@ -94,4 +94,20 @@ Remaining:
 - Remote fleet monitoring
 - Support and backup services
 
+## Phase 6 — Production readiness
+
+Current increment:
+
+- Repeatable make checks and tests
+- GitHub Actions CI
+- Security policy and pull request template
+- Production readiness checklist
+
+Remaining:
+
+- Signed releases and SBOM
+- Dependency and vulnerability scanning
+- Real hardware and recovery testing
+- Commercial legal review and license enforcement
+
 Each phase should produce runnable, tested increments rather than only documentation.
