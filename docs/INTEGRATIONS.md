@@ -79,6 +79,10 @@ Memory data must remain local by default. Remote memory or observability service
 
 The Phase 7 single-file desktop prototype applies the channel/runtime/memory/plugin pattern to local chat, voice intake, and Telegram polling. See [COMPARISON.md](COMPARISON.md) and `apps/desktop/README.md`.
 
+## MCP and ACP
+
+The native FastAPI, MCP, and ACP layer is documented in [MCP.md](MCP.md). MetaMCP and Activepieces are configured as external gateways rather than vendored monoliths.
+
 ## Status
 
 Cataloged and architected. Native installers and runtime adapters are pending implementation.

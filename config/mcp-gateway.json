@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "gateways": [
+    {
+      "name": "rishi",
+      "type": "fastapi_mcp",
+      "url": "http://127.0.0.1:8000/mcp/mcp"
+    },
+    {
+      "name": "metamcp",
+      "type": "metamcp",
+      "url": "${METAMCP_URL}"
+    },
+    {
+      "name": "activepieces",
+      "type": "activepieces",
+      "url": "${ACTIVEPIECES_MCP_URL}"
+    }
+  ]
+}

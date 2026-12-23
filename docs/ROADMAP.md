@@ -129,4 +129,21 @@ Remaining:
 - Opt-in remote telemetry
 - Vellum-compatible memory and plugin adapters
 
+## Phase 8 — MCP, ACP, and FastAPI integration
+
+Current increment:
+
+- Native FastAPI application and MCP server
+- Minimal ACP v1 stdio adapter
+- Native autonomous preset with approval
+- MetaMCP and Activepieces gateway configuration
+- API unit tests and CI integration
+
+Remaining:
+
+- Full ACP permissions and session lifecycle
+- Activepieces flow adapter
+- MetaMCP middleware and observability
+- Remote gateway authentication and tenant isolation
+
 Each phase should produce runnable, tested increments rather than only documentation.

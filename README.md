@@ -130,6 +130,16 @@ make desktop-check
 
 It includes local chat, voice intake, Telegram polling, local telemetry, tenants, and subscribers. See [apps/desktop/README.md](apps/desktop/README.md) and [docs/COMPARISON.md](docs/COMPARISON.md).
 
+## Native MCP, ACP, and FastAPI layer
+
+The Phase 8 API prototype adds a native FastAPI application, MCP server, ACP stdio adapter, autonomous preset, and MetaMCP/Activepieces gateway configuration:
+
+```sh
+make api-check
+```
+
+See [apps/api/README.md](apps/api/README.md) and [docs/MCP.md](docs/MCP.md).
+
 ## Repository map
 
 ```text
@@ -142,11 +152,13 @@ README.md                 Project overview
  config/
   rishi-components.json   Bootstrap component catalog
   rishi-editions.json     Edition and entitlement policy
+  mcp-gateway.json        MCP and external gateway configuration
  docs/
   ARCHITECTURE.md          System architecture and safety model
   BOOTSTRAP.md             Read-only detector usage and safety
   INTEGRATIONS.md          Unified model, memory, and deployment architecture
   COMPARISON.md            FOSS comparison and single-file findings
+  MCP.md                   Native MCP, ACP, FastAPI, MetaMCP, and Activepieces layer
   PRODUCTION.md            Production readiness checklist
   DEPLOYMENT.md            Hardware detection and deployment profiles
   ROADMAP.md               Phased implementation plan
@@ -155,6 +167,12 @@ README.md                 Project overview
   rishi-bootstrap.sh       Shell entry point
   rishi_detect.py          Host and component detector
  apps/
+  api/
+    README.md              Native API usage and boundaries
+    app.py                 FastAPI and MCP application
+    autonomous.py          Native autonomous preset
+    acp.py                 ACP stdio adapter
+    activepieces.py        External gateway configuration
   desktop/
     README.md              Single-file desktop usage and boundaries
     src/                   Bun desktop runtime and channels
