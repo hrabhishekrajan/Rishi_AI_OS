@@ -1,0 +1,189 @@
+# Rishi_AI_OS Architecture
+
+## 1. Goal
+
+Rishi_AI_OS is a Linux-based AI operating system platform. It provides:
+
+- hardware-aware bootstrap and deployment profiles;
+- system services for devices, storage, network, security, and updates;
+- an agent runtime for intent-driven autonomous workers;
+- workspace applications and a local knowledge vault;
+- optional local and cloud AI capabilities;
+- a path toward commercial licensing and fleet management.
+
+The initial implementation should build on an existing Linux distribution. A new kernel is not a prerequisite.
+
+## 2. High-level architecture
+
+```text
++------------------------------------------------------+
+| User interfaces                                      |
+| Intent / Voice / CLI / Web UI / Desktop shell        |
++---------------------------+--------------------------+
+                            |
++---------------------------v--------------------------+
+| Rishi Intent & Planner                               |
+| intent parsing • decomposition • policy context      |
++---------------------------+--------------------------+
+                            |
++---------------------------v--------------------------+
+| Autonomous Worker Runtime                            |
+| scheduler • tool registry • sandbox executor         |
+| memory • verifier • evidence log                     |
++---------------------------+--------------------------+
+                            |
++---------------------------v--------------------------+
+| Rishi System Services                                |
+| hardware • bootstrap • storage • network             |
+| security policy • packages • updates • rollback      |
++---------------------------+--------------------------+
+                            |
++---------------------------v--------------------------+
+| Linux Base OS                                        |
+| kernel • drivers • containers • filesystems          |
++---------------------------+--------------------------+
+                            |
++---------------------------v--------------------------+
+| Hardware / USB / Laptop / Desktop / VPS              |
++------------------------------------------------------+
+```
+
+## 3. Layers
+
+### 3.1 Hardware and bootstrap
+
+The bootstrap layer detects:
+
+- CPU architecture, such as x86_64 or AArch64;
+- firmware mode, such as UEFI or legacy BIOS;
+- memory and storage capacity;
+- GPU and accelerator availability;
+- network interfaces;
+- boot media and persistence options.
+
+It then selects a deployment profile and a compatible base OS variant.
+
+### 3.2 Linux base OS
+
+The base OS provides the kernel, drivers, process model, filesystems, containers, and package management.
+
+Candidate bases:
+
+- **Alpine Linux** for small, lightweight portable and server images.
+- **Debian** for broader desktop hardware compatibility.
+
+The final choice should be driven by measured boot time, hardware support, package availability, and maintenance cost.
+
+### 3.3 Rishi system services
+
+System services manage:
+
+- device discovery and driver policy;
+- local and persistent storage;
+- network and cloud connectivity;
+- secrets and credentials;
+- package installation and updates;
+- sandbox lifecycle;
+- backup and rollback.
+
+### 3.4 Agent runtime
+
+The agent runtime manages autonomous workers as first-class workloads.
+
+Responsibilities:
+
+- receive intent from users or other agents;
+- decompose goals into tasks;
+- schedule workers;
+- register and invoke tools;
+- enforce policy and sandbox boundaries;
+- maintain worker memory and context;
+- verify results;
+- record evidence and audit logs.
+
+### 3.5 Workspace and applications
+
+Planned workspace capabilities include:
+
+- office productivity and documents;
+- files and notes;
+- browser and research tools;
+- development tools and project scaffolding;
+- content creation workflows;
+- local knowledge base, inventory, and vault.
+
+### 3.6 Local and cloud integration
+
+- Local models and local storage are the default.
+- Cloud APIs are optional and explicit.
+- Cloud services may provide identity, billing, model routing, backup, and fleet management.
+- Secrets must remain encrypted and must never be written to logs.
+
+## 4. agent0
+
+`agent0` is the initial autonomous worker.
+
+```text
+Intent
+  │
+  ▼
+Parse and clarify
+  │
+  ▼
+Plan tasks
+  │
+  ▼
+Policy check and approval
+  │
+  ▼
+Sandboxed execution
+  │
+  ▼
+Verify result
+  │
+  ▼
+Record evidence and learn
+```
+
+See [agents/agent0/README.md](../agents/agent0/README.md).
+
+## 5. Safety model
+
+Autonomy must be bounded.
+
+- Default deny for privileged or destructive actions.
+- Least-privilege tool permissions.
+- Sandboxed execution for untrusted work.
+- Human approval for root, deletion, overwrite, external side effects, and security-sensitive changes.
+- No self-approval of agent actions.
+- No exposure of secrets in logs or prompts.
+- Verification before reporting success.
+- Rollback path for system changes.
+- Append-only audit evidence where practical.
+
+A useful constitutional rule is: **AI proposes, the policy layer decides, and verified executors act.**
+
+## 6. Deployment models
+
+The same runtime should support:
+
+- live USB without changing the host OS;
+- USB with persistent storage;
+- full installation on laptop or desktop;
+- headless server or VPS deployment.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md).
+
+## 7. Commercial and fleet direction
+
+A future commercial edition may add:
+
+- employee and tenant workspaces;
+- licensing and entitlements;
+- centralized updates;
+- remote fleet monitoring;
+- support and backup services.
+
+The local runtime should remain usable without these services.
+
+See [LICENSING.md](LICENSING.md).

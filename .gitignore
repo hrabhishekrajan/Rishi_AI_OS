@@ -1,0 +1,22 @@
+# Build artifacts
+dist/
+build/
+output/
+*.iso
+*.img
+
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Editor and OS
+.DS_Store
+.vscode/
+.idea/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
