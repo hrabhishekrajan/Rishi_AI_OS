@@ -10,9 +10,16 @@
 
 ## Phase 1 — Bootstrap prototype
 
-- Read-only hardware detection
+Current increment:
+
+- Read-only hardware and OS detection
+- Component requirements catalog and JSON manifest
+- Detector unit tests and documentation
+
+Remaining:
+
 - Base OS selection
-- Deployment profile selection
+- Confirmed deployment profile selection
 - First-boot configuration
 - Non-destructive live USB prototype
 

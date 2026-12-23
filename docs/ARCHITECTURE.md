@@ -63,6 +63,10 @@ The bootstrap layer detects:
 
 It then selects a deployment profile and a compatible base OS variant.
 
+The Phase 1 detector in `scripts/rishi_detect.py` implements this as a read-only JSON manifest. The catalog in `config/rishi-components.json` inventories the requested runtimes, inference engines, container and VM tools, image features, memory and compression options, sync tools, sandboxes, and agent integrations. The detector does not install packages or drivers.
+
+See [BOOTSTRAP.md](BOOTSTRAP.md) for usage and safety boundaries.
+
 ### 3.2 Linux base OS
 
 The base OS provides the kernel, drivers, process model, filesystems, containers, and package management.

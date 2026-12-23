@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is in the foundation phase.
+This repository is in the foundation and bootstrap detection phase.
 
 - Keep changes focused and scoped.
 - Add tests for runtime behavior.

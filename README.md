@@ -4,7 +4,7 @@
 
 Rishi_AI_OS is being designed as a family of deployment profiles for portable USB drives, laptops, desktops, and headless servers/VPS instances. The goal is a fast, stable local foundation with a local-first AI agent ecosystem and optional cloud services.
 
-> **Status:** Foundation / architecture. This repository currently defines the vision, architecture, roadmap, and the initial `agent0` worker contract. It is not a bootable OS image yet.
+> **Status:** Foundation plus a read-only bootstrap detector. This repository defines the vision, architecture, roadmap, initial `agent0` worker contract, and host requirements inventory. It is not a bootable OS image yet.
 
 ## Vision
 
@@ -56,6 +56,16 @@ Intent / Voice / CLI / Web UI
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Bootstrap detection
+
+Run the read-only detector to inventory the host, driver hints, and requested components in a requirements manifest:
+
+```sh
+./scripts/rishi-bootstrap.sh --profile auto
+```
+
+The component catalog covers the requested runtimes, inference engines, container tools, VM and image features, memory/compression options, sync tools, sandboxes, and agent integrations. See [docs/BOOTSTRAP.md](docs/BOOTSTRAP.md).
+
 ## agent0
 
 `agent0` is the first autonomous worker definition in this repository. Its responsibility is to convert intent into planned, policy-checked, verified actions.
@@ -66,15 +76,23 @@ See [agents/agent0/README.md](agents/agent0/README.md) and [agents/agent0/AGENTS
 
 ```text
 README.md                 Project overview
+ config/
+  rishi-components.json   Bootstrap component catalog
  docs/
   ARCHITECTURE.md          System architecture and safety model
+  BOOTSTRAP.md             Read-only detector usage and safety
   DEPLOYMENT.md            Hardware detection and deployment profiles
   ROADMAP.md               Phased implementation plan
   LICENSING.md             Draft commercial licensing strategy
+ scripts/
+  rishi-bootstrap.sh       Shell entry point
+  rishi_detect.py          Host and component detector
  agents/
   agent0/
     README.md              agent0 worker contract
     AGENTS.md              agent0 operating instructions
+ tests/
+  test_rishi_detect.py     Detector unit tests
 ```
 
 ## Roadmap
