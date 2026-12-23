@@ -76,6 +76,17 @@ python3 agents/rishi-agent/cli.py "list files" --workspace . --approve
 
 See [agents/rishi-agent/README.md](agents/rishi-agent/README.md) and [agents/rishi-agent/AGENTS.md](agents/rishi-agent/AGENTS.md).
 
+## Workspace prototype
+
+The Phase 3 workspace provides local Markdown notes, a searchable knowledge vault, and project scaffolding:
+
+```sh
+python3 apps/workspace/cli.py --workspace . notes add "My Note" "alpha beta"
+python3 apps/workspace/cli.py --workspace . vault search beta
+```
+
+See [apps/workspace/README.md](apps/workspace/README.md).
+
 ## Repository map
 
 ```text
@@ -92,6 +103,11 @@ README.md                 Project overview
  scripts/
   rishi-bootstrap.sh       Shell entry point
   rishi_detect.py          Host and component detector
+ apps/
+  workspace/
+    README.md              Workspace usage and safety
+    workspace.py           Notes, vault, and project scaffolding
+    cli.py                 Workspace CLI
  agents/
   rishi-agent/
     README.md              rishi-agent worker contract and usage
@@ -101,6 +117,7 @@ README.md                 Project overview
  tests/
   test_rishi_detect.py     Detector unit tests
   test_rishi_agent_runtime.py   rishi-agent runtime unit tests
+  test_workspace.py             Workspace unit tests
 ```
 
 ## Roadmap

@@ -116,6 +116,8 @@ Planned workspace capabilities include:
 - content creation workflows;
 - local knowledge base, inventory, and vault.
 
+The Phase 3 prototype in `apps/workspace` implements Markdown notes, local vault indexing and search, and basic project scaffolding. Office suites, research workflows, and content pipelines remain separate increments.
+
 ### 3.6 Local and cloud integration
 
 - Local models and local storage are the default.
