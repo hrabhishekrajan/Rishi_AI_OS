@@ -18,10 +18,24 @@ These directories contain complete source trees, excluding `.git`, for later ada
 - License: Apache-2.0; see `icode-dive/LICENSE` and `icode-dive/THIRD_PARTY_NOTICES.md`
 - Integration candidate: voice-first computer-use harness, approval policy, local journal, and agent integration patterns
 
+## smolagents
+
+- Upstream: https://github.com/huggingface/smolagents
+- Commit: `536e43b8d73c1f2b40ac70df0458df3eefd2152b`
+- License: Apache-2.0; see `smolagents/LICENSE`
+- Integration candidate: code agents, sandboxed execution examples, MCP tools, multimodal inputs, and model-agnostic runtimes
+
+## nanoagent
+
+- Upstream: https://github.com/hbbio/nanoagent
+- Commit: `106eb9b76cfc5022e3593ceeb14cea984478a1e1`
+- License: MIT; see `nanoagent/LICENSE.copying`
+- Integration candidate: tiny deterministic Bun agent loop, immutable state, JSON-schema tools, workflows, and MCP client/server helpers
+
 ## Review requirements
 
 - Vendored code is not built or executed by the Rishi CI checks.
 - Review and adapt code before enabling any integration.
 - Do not run upstream installers or scripts automatically.
 - Preserve all license and notice files.
-- Cline, OpenCode, OpenClaw, Goose, Grok Build, PawWork, PowerShell, Astro, and knolo-core remain research references because of size and compatibility constraints.
+- Cline, OpenCode, OpenClaw, Goose, Grok Build, PawWork, PowerShell, Astro, knolo-core, PocketFlow, PicoClaw, Hermes Agent, and zclaw remain research references because of size, compatibility, license, or device-flashing constraints.
