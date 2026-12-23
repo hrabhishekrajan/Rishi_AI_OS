@@ -79,10 +79,19 @@ Remaining:
 
 ## Phase 5 — Commercial and fleet
 
-- Employee and tenant workspaces
-- Licensing and entitlements
+Current increment:
+
+- Local tenant records
+- Device inventory metadata
+- Edition and entitlement policy prototype
+- Fleet unit tests
+
+Remaining:
+
+- Employee identity and tenant workspaces
+- Real licensing and entitlement enforcement
 - Centralized updates
-- Fleet monitoring
+- Remote fleet monitoring
 - Support and backup services
 
 Each phase should produce runnable, tested increments rather than only documentation.
