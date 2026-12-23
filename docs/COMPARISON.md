@@ -47,3 +47,14 @@ This comparison reviews the FOSS projects discussed in this repository's archite
 ## Design boundaries
 
 Do not copy unsafe autonomy, unbounded shell execution, silent telemetry, or unreviewed installers from other projects. Rishi keeps local-first defaults, explicit approval, audit evidence, and reproducible checks.
+
+## Additional component evaluation
+
+| Project | Decision | Reason |
+| --- | --- | --- |
+| PocketFlow | Reference | Useful minimal workflow pattern, but the repository is larger than needed for the current runtime |
+| smolagents | Vendored | Small, active Apache-2.0 code-agent library with sandbox and MCP patterns |
+| Hermes Agent | Reference | Very large repository and unclear license metadata for wholesale vendoring |
+| nanoagent | Vendored | Tiny MIT-licensed Bun agent loop with immutable state and MCP helpers |
+| PicoClaw | Reference | Larger Go/edge runtime that needs a separate compatibility review |
+| zclaw | Reference | Contains device-flashing and credential-provisioning scripts that should not be executed automatically |
