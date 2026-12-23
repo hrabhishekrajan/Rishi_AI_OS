@@ -68,7 +68,11 @@ The component catalog covers the requested runtimes, inference engines, containe
 
 ## agent0
 
-`agent0` is the first autonomous worker definition in this repository. Its responsibility is to convert intent into planned, policy-checked, verified actions.
+`agent0` is the first autonomous worker in this repository. Its Phase 2 prototype converts intent into planned, explicitly approved, workspace-confined read-only actions with verification and audit logging.
+
+```sh
+python3 agents/agent0/cli.py "list files" --workspace . --approve
+```
 
 See [agents/agent0/README.md](agents/agent0/README.md) and [agents/agent0/AGENTS.md](agents/agent0/AGENTS.md).
 
@@ -89,10 +93,13 @@ README.md                 Project overview
   rishi_detect.py          Host and component detector
  agents/
   agent0/
-    README.md              agent0 worker contract
+    README.md              agent0 worker contract and usage
     AGENTS.md              agent0 operating instructions
+    runtime.py             Phase 2 agent runtime
+    cli.py                 Phase 2 CLI
  tests/
   test_rishi_detect.py     Detector unit tests
+  test_agent0_runtime.py   agent0 runtime unit tests
 ```
 
 ## Roadmap

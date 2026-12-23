@@ -25,13 +25,21 @@ Remaining:
 
 ## Phase 2 — Agent runtime prototype
 
+Current increment:
+
 - Intent input through CLI
-- Task planning
+- Deterministic task planning
 - Tool registry
-- Sandboxed execution
-- Approval workflow
+- Explicit approval workflow
+- Workspace-confined read-only execution
 - Verification and audit log
-- `agent0` implementation
+- `agent0` implementation and tests
+
+Remaining:
+
+- Full command sandboxing
+- Write and research tools
+- Multi-step autonomous workflows
 
 ## Phase 3 — Workspace
 

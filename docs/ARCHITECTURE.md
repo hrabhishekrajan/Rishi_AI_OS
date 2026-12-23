@@ -151,6 +151,8 @@ Record evidence and learn
 
 See [agents/agent0/README.md](../agents/agent0/README.md).
 
+The Phase 2 runtime in `agents/agent0/runtime.py` provides deterministic planning, an explicit approval workflow, a tool registry, workspace-confined read-only file tools, verification, and audit logging. It does not register a shell or arbitrary command execution tool.
+
 ## 5. Safety model
 
 Autonomy must be bounded.

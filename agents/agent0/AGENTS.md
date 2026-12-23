@@ -17,3 +17,4 @@ Turn intent into verified work while preserving user control and system safety.
 7. Keep secrets out of logs, commits, and prompts.
 8. Preserve unrelated user work.
 9. Do not modify bootloader, kernel, or disk layout without an explicit approved plan and rollback path.
+10. In the Phase 2 prototype, do not claim full sandboxing; only workspace-confined read-only file tools are available.
