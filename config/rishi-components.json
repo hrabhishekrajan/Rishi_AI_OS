@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "bun",
+      "name": "Bun",
+      "category": "runtime",
+      "commands": ["bun"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "JavaScript and TypeScript runtime with bun:sqlite support."
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite",
+      "category": "storage",
+      "commands": ["sqlite3"],
+      "modules": ["sqlite3"],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Local database engine; the Python sqlite3 module and bun:sqlite are also detected."
+    },
+    {
+      "id": "cpython",
+      "name": "CPython",
+      "category": "runtime",
+      "commands": ["python3", "python"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Base Python runtime for bootstrap and agent tooling."
+    },
+    {
+      "id": "uv",
+      "name": "uv",
+      "category": "runtime",
+      "commands": ["uv"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Python project and runtime manager."
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX",
+      "category": "inference",
+      "commands": [],
+      "modules": ["onnx"],
+      "profiles": ["desktop", "server"],
+      "notes": "Open Neural Network Exchange Python package."
+    },
+    {
+      "id": "onnxruntime",
+      "name": "ONNX Runtime",
+      "category": "inference",
+      "commands": [],
+      "modules": ["onnxruntime"],
+      "profiles": ["desktop", "server"],
+      "notes": "Local ONNX model execution runtime."
+    },
+    {
+      "id": "openvino",
+      "name": "OpenVINO",
+      "category": "inference",
+      "commands": [],
+      "modules": ["openvino"],
+      "profiles": ["desktop", "server"],
+      "notes": "Intel inference optimization toolkit; hardware acceleration depends on detected devices."
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "category": "runtime",
+      "commands": ["node"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "JavaScript runtime for FOSS tools and agent stacks."
+    },
+    {
+      "id": "wasm-runtime",
+      "name": "WebAssembly runtime",
+      "category": "runtime",
+      "commands": ["wasmtime", "wasmer", "wasm3"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Detects at least one common WASM runtime."
+    },
+    {
+      "id": "podman",
+      "name": "Podman",
+      "category": "container",
+      "commands": ["podman"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Daemonless container engine."
+    },
+    {
+      "id": "skopeo",
+      "name": "Skopeo",
+      "category": "container",
+      "commands": ["skopeo"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Container image inspection and copying tool."
+    },
+    {
+      "id": "buildah",
+      "name": "Buildah",
+      "category": "container",
+      "commands": ["buildah"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Container image build tool."
+    },
+    {
+      "id": "containerd",
+      "name": "containerd",
+      "category": "container",
+      "commands": ["containerd", "ctr"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Container runtime and image service."
+    },
+    {
+      "id": "nerdctl",
+      "name": "nerdctl",
+      "category": "container",
+      "commands": ["nerdctl"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "containerd-friendly Docker-compatible CLI."
+    },
+    {
+      "id": "k3s",
+      "name": "K3s",
+      "category": "orchestration",
+      "commands": ["k3s", "kubectl"],
+      "modules": [],
+      "profiles": ["server"],
+      "notes": "Lightweight Kubernetes distribution; installation is not performed by the detector."
+    },
+    {
+      "id": "firecracker",
+      "name": "Firecracker",
+      "category": "virtualization",
+      "commands": ["firecracker"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "microVM runtime; requires kernel and device support for full use."
+    },
+    {
+      "id": "estargz",
+      "name": "eStargz",
+      "category": "image",
+      "commands": ["containerd", "ctr"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Image format capability; requires containerd stargz snapshotter configuration."
+    },
+    {
+      "id": "lazy-pull",
+      "name": "LazyPull",
+      "category": "image",
+      "commands": ["containerd", "ctr"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Lazy image pulling capability; requires eStargz and stargz snapshotter support."
+    },
+    {
+      "id": "zram",
+      "name": "zram",
+      "category": "memory",
+      "commands": [],
+      "modules": [],
+      "kernel": "zram",
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Compressed in-memory swap devices."
+    },
+    {
+      "id": "zstd",
+      "name": "Zstandard",
+      "category": "compression",
+      "commands": ["zstd"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Fast compression tool and kernel compression support candidate."
+    },
+    {
+      "id": "zswap",
+      "name": "zswap",
+      "category": "memory",
+      "commands": [],
+      "modules": [],
+      "kernel": "zswap",
+      "profiles": ["desktop", "server"],
+      "notes": "Compressed cache for swap pages."
+    },
+    {
+      "id": "rclone",
+      "name": "rclone",
+      "category": "storage",
+      "commands": ["rclone"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Cloud and local storage synchronization tool."
+    },
+    {
+      "id": "unionfs",
+      "name": "Union filesystem",
+      "category": "storage",
+      "commands": ["unionfs", "mergerfs"],
+      "modules": [],
+      "kernel": "overlayfs",
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Detects unionfs, mergerfs, or overlayfs support."
+    },
+    {
+      "id": "syncthing",
+      "name": "Syncthing",
+      "category": "sync",
+      "commands": ["syncthing"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Continuous local file synchronization."
+    },
+    {
+      "id": "sandbox",
+      "name": "Sandbox tools",
+      "category": "security",
+      "commands": ["bwrap", "bubblewrap", "firejail"],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Detects common sandboxing tools for workers and untrusted repositories."
+    },
+    {
+      "id": "perplexity-agent",
+      "name": "Perplexity agent integration",
+      "category": "agents",
+      "commands": ["perplexity"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Integration-specific candidate; no standard Perplexity CLI is assumed."
+    },
+    {
+      "id": "foss-workers",
+      "name": "FOSS repository workers",
+      "category": "agents",
+      "commands": [],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Capability placeholder for sandboxed workers that inspect and build FOSS repositories."
+    },
+    {
+      "id": "computer-use",
+      "name": "Computer use",
+      "category": "agents",
+      "commands": ["computer-use", "computer_use"],
+      "modules": [],
+      "profiles": ["desktop"],
+      "notes": "Desktop automation capability; requires explicit approval and sandbox boundaries."
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare agents",
+      "category": "cloud",
+      "commands": ["cloudflared", "wrangler"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Detects Cloudflare tunnel or Workers tooling; credentials are never read."
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel agents",
+      "category": "cloud",
+      "commands": ["vercel", "vercel-cli"],
+      "modules": [],
+      "profiles": ["desktop", "server"],
+      "notes": "Detects Vercel CLI tooling; credentials are never read."
+    },
+    {
+      "id": "foss-tools",
+      "name": "FOSS tools and stacks",
+      "category": "tools",
+      "commands": [],
+      "modules": [],
+      "profiles": ["portable", "desktop", "server"],
+      "notes": "Capability placeholder for the future FOSS application catalog."
+    }
+  ]
+}

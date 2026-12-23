@@ -16,6 +16,8 @@ At first boot, the bootstrap layer should detect and record:
 
 Detection must be read-only by default. Installation or partitioning requires explicit confirmation.
 
+The current implementation is `scripts/rishi_detect.py`, which writes a JSON host and component manifest. See [BOOTSTRAP.md](BOOTSTRAP.md).
+
 ## 2. Portable USB
 
 Goals:
