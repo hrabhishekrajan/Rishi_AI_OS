@@ -1,4 +1,4 @@
-.PHONY: check test
+.PHONY: check test desktop-check
 
 check:
 	sh -n scripts/rishi-bootstrap.sh
@@ -8,3 +8,8 @@ check:
 
 test:
 	python3 -m unittest discover -s tests -v
+
+desktop-check:
+	bun test apps/desktop/tests
+	bun build --compile --target=bun-linux-x64 apps/desktop/src/index.ts --outfile /tmp/rishi-desktop
+	bun build --compile --target=bun-windows-x64 apps/desktop/src/index.ts --outfile /tmp/rishi-desktop.exe

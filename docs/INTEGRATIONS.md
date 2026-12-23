@@ -75,6 +75,10 @@ Memory data must remain local by default. Remote memory or observability service
 - Remote model, memory, and observability endpoints are opt-in.
 - Adapter failures must not silently disable audit or approval controls.
 
+## Desktop channels
+
+The Phase 7 single-file desktop prototype applies the channel/runtime/memory/plugin pattern to local chat, voice intake, and Telegram polling. See [COMPARISON.md](COMPARISON.md) and `apps/desktop/README.md`.
+
 ## Status
 
 Cataloged and architected. Native installers and runtime adapters are pending implementation.
