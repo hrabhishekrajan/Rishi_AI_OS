@@ -5,23 +5,41 @@ The Phase 7 desktop prototype is a Bun/TypeScript single-file application for Li
 ## Tests and builds
 
 ```sh
-bun test apps/desktop/tests
-bun build --compile --target=bun-linux-x64 apps/desktop/src/index.ts --outfile /tmp/rishi-desktop
-bun build --compile --target=bun-windows-x64 apps/desktop/src/index.ts --outfile /tmp/rishi-desktop.exe
+make desktop-bundle
+make desktop-check
 ```
 
-Or run `make desktop-check` after installing Bun 1.4.0.
+`make desktop-bundle` uses Bun 1.4.0 to create the Linux and Windows packages. From `apps/desktop`, `bun run bundle` is equivalent. Archive creation uses `tar` for Linux and `zip` or PowerShell for Windows; install those tools if your host does not provide them.
+
+The generated files are:
+
+- `dist/linux/rishi-desktop` and `dist/linux/rishi-launcher.sh`.
+- `dist/windows/rishi-desktop.exe` and `dist/windows/rishi-launcher.cmd`.
+- `dist/rishi-desktop-linux-x64.tar.gz` and `dist/rishi-desktop-windows-x64.zip`.
+- `dist/bundle-manifest.json` describing both packages.
+
+Each launcher resolves its executable relative to the bundle directory, so it can be launched from another working directory. CI smoke-tests the Linux launcher and validates both archives; running the Windows launcher requires a Windows host.
 
 ## Usage
 
+Linux:
+
 ```sh
-RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop capabilities
-RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop chat "hello"
-RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop voice /tmp/voice.ogg
-RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop tenant add Acme
-RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop subscriber add 1 user
-RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop telemetry
-TELEGRAM_BOT_TOKEN=<token> RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop telegram --once
+RISHI_DATA_DIR=/tmp/rishi-data apps/desktop/dist/linux/rishi-launcher.sh capabilities
+RISHI_DATA_DIR=/tmp/rishi-data apps/desktop/dist/linux/rishi-launcher.sh chat "hello"
+RISHI_DATA_DIR=/tmp/rishi-data apps/desktop/dist/linux/rishi-launcher.sh voice /tmp/voice.ogg
+RISHI_DATA_DIR=/tmp/rishi-data apps/desktop/dist/linux/rishi-launcher.sh tenant add Acme
+RISHI_DATA_DIR=/tmp/rishi-data apps/desktop/dist/linux/rishi-launcher.sh subscriber add 1 user
+RISHI_DATA_DIR=/tmp/rishi-data apps/desktop/dist/linux/rishi-launcher.sh telemetry
+TELEGRAM_BOT_TOKEN=<token> RISHI_DATA_DIR=/tmp/rishi-data apps/desktop/dist/linux/rishi-launcher.sh telegram --once
+```
+
+Windows, from the repository root:
+
+```bat
+set RISHI_DATA_DIR=%TEMP%\rishi-data
+apps\desktop\dist\windows\rishi-launcher.cmd capabilities
+apps\desktop\dist\windows\rishi-launcher.cmd chat "hello"
 ```
 
 ## Desktop hardening
@@ -35,6 +53,7 @@ TELEGRAM_BOT_TOKEN=<token> RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop tel
 ## Capabilities and boundaries
 
 - `bun:sqlite` stores tenants, subscribers, messages, and local telemetry.
+- The bundles launch the existing CLI; they do not include a graphical UI or signed installer.
 - Chat and voice intake are implemented.
 - Telegram text and voice-file polling is implemented through the Bot API.
 - Voice transcription is not implemented; a speech-to-text adapter is required.

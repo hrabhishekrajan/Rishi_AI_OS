@@ -123,13 +123,14 @@ GitHub Actions runs the same checks on pushes and pull requests. See [docs/PRODU
 
 ## Single-file desktop prototype
 
-The Phase 7 desktop prototype builds single-file Linux and Windows executables with Bun and `bun:sqlite`:
+The Phase 7 desktop prototype builds single-file Linux and Windows executables with Bun and `bun:sqlite`, plus platform launchers and distributable archives:
 
 ```sh
+make desktop-bundle
 make desktop-check
 ```
 
-It includes local chat, voice intake, Telegram polling, local telemetry, tenants, subscribers, single-instance locking, and sanitized telemetry. See [apps/desktop/README.md](apps/desktop/README.md) and [docs/COMPARISON.md](docs/COMPARISON.md).
+The bundles are written to `apps/desktop/dist` with a manifest and Linux `.tar.gz` and Windows `.zip` archives. They include local chat, voice intake, Telegram polling, local telemetry, tenants, subscribers, single-instance locking, and sanitized telemetry. See [apps/desktop/README.md](apps/desktop/README.md) and [docs/COMPARISON.md](docs/COMPARISON.md).
 
 ## Native MCP, ACP, and FastAPI layer
 
@@ -178,6 +179,7 @@ README.md                 Project overview
     activepieces.py        External gateway configuration
   desktop/
     README.md              Single-file desktop usage and boundaries
+    scripts/bundle.ts      Linux/Windows launcher bundle builder
     src/                   Bun desktop runtime and channels
     tests/                 Bun desktop tests
   workspace/
