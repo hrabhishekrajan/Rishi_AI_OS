@@ -110,4 +110,23 @@ Remaining:
 - Real hardware and recovery testing
 - Commercial legal review and license enforcement
 
+## Phase 7 — Single-file desktop and channels
+
+Current increment:
+
+- FOSS comparative analysis
+- Bun single-file Linux and Windows prototype
+- `bun:sqlite` local database
+- Chat and voice intake
+- Telegram text and voice-file polling
+- Local telemetry, tenants, and subscribers
+
+Remaining:
+
+- Speech-to-text adapter
+- ONNX Runtime and OpenVINO native sidecars or WASM inference
+- Multi-tenant serving API
+- Opt-in remote telemetry
+- Vellum-compatible memory and plugin adapters
+
 Each phase should produce runnable, tested increments rather than only documentation.

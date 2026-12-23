@@ -120,6 +120,16 @@ make test
 
 GitHub Actions runs the same checks on pushes and pull requests. See [docs/PRODUCTION.md](docs/PRODUCTION.md) and [SECURITY.md](SECURITY.md).
 
+## Single-file desktop prototype
+
+The Phase 7 desktop prototype builds single-file Linux and Windows executables with Bun and `bun:sqlite`:
+
+```sh
+make desktop-check
+```
+
+It includes local chat, voice intake, Telegram polling, local telemetry, tenants, and subscribers. See [apps/desktop/README.md](apps/desktop/README.md) and [docs/COMPARISON.md](docs/COMPARISON.md).
+
 ## Repository map
 
 ```text
@@ -136,6 +146,7 @@ README.md                 Project overview
   ARCHITECTURE.md          System architecture and safety model
   BOOTSTRAP.md             Read-only detector usage and safety
   INTEGRATIONS.md          Unified model, memory, and deployment architecture
+  COMPARISON.md            FOSS comparison and single-file findings
   PRODUCTION.md            Production readiness checklist
   DEPLOYMENT.md            Hardware detection and deployment profiles
   ROADMAP.md               Phased implementation plan
@@ -144,6 +155,10 @@ README.md                 Project overview
   rishi-bootstrap.sh       Shell entry point
   rishi_detect.py          Host and component detector
  apps/
+  desktop/
+    README.md              Single-file desktop usage and boundaries
+    src/                   Bun desktop runtime and channels
+    tests/                 Bun desktop tests
   workspace/
     README.md              Workspace usage and safety
     workspace.py           Notes, vault, and project scaffolding
