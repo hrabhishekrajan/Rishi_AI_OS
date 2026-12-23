@@ -37,6 +37,8 @@ The JSON manifest contains:
 - `components`: the state of each catalog entry, including model runtimes, gateways, memory, observability, deployment, and framework integrations.
 - `profile`: the selected deployment profile.
 - `profile_selection`: `explicit` or `heuristic`.
+- `base_os`: the recommended base (`alpine` for portable profiles or hosts with less than 2048 MiB RAM, otherwise `debian`).
+- `first_boot`: a read-only profile and base-OS recommendation; it does not configure or modify the host.
 
 Component states are:
 

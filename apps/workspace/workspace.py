@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import zipfile
 
 SKIP_DIRECTORIES = {
     ".git",
@@ -135,3 +136,36 @@ class Workspace:
             "__pycache__/\n*.pyc\n", encoding="utf-8"
         )
         return {"success": True, "path": str(target.relative_to(self.root))}
+
+
+def create_backup(workspace, output):
+    root = Path(workspace).resolve()
+    output = Path(output).resolve()
+    if output == root or root in output.parents:
+        raise ValueError("backup must be outside the workspace")
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            relative = path.relative_to(root)
+            if any(part in SKIP_DIRECTORIES for part in relative.parts):
+                continue
+            resolved = path.resolve()
+            if resolved != root and root not in resolved.parents:
+                continue
+            archive.write(path, relative)
+    return {"success": True, "backup": str(output)}
+
+
+def restore_backup(workspace, backup):
+    root = Path(workspace).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(backup) as archive:
+        for info in archive.infolist():
+            if info.is_dir():
+                continue
+            target = (root / info.filename).resolve()
+            if target != root and root not in target.parents:
+                raise ValueError("unsafe backup path")
+        archive.extractall(root)
+        return {"success": True, "restored": len(archive.infolist())}

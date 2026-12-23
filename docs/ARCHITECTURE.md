@@ -153,7 +153,7 @@ Record evidence and learn
 
 See [agents/rishi-agent/README.md](../agents/rishi-agent/README.md).
 
-The Phase 2 runtime in `agents/rishi-agent/runtime.py` provides deterministic planning, an explicit approval workflow, a tool registry, workspace-confined read-only file tools, verification, and audit logging. It does not register a shell or arbitrary command execution tool.
+The Phase 2 runtime in `agents/rishi-agent/runtime.py` provides deterministic planning, an explicit approval workflow, a tool registry, workspace-confined file tools with approved writes, two-step list/read planning, verification, and audit logging. It does not register a shell or arbitrary command execution tool.
 
 ## 5. Safety model
 

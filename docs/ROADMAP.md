@@ -13,14 +13,12 @@
 Current increment:
 
 - Read-only hardware and OS detection
+- Base OS selection and read-only first-boot manifest fields
 - Component requirements catalog and JSON manifest
 - Detector unit tests and documentation
 
 Remaining:
 
-- Base OS selection
-- Confirmed deployment profile selection
-- First-boot configuration
 - Non-destructive live USB prototype
 
 ## Phase 2 — Agent runtime prototype
@@ -31,7 +29,8 @@ Current increment:
 - Deterministic task planning
 - Tool registry
 - Explicit approval workflow
-- Workspace-confined read-only execution
+- Workspace-confined read and approved write execution
+- Two-step list/read planning
 - Verification and audit log
 - `rishi-agent` implementation and tests
 - Device-aware model requirements
@@ -40,9 +39,9 @@ Current increment:
 Remaining:
 
 - Full command sandboxing
-- Write and research tools
+- Research tools
 - Native model, memory, and deployment adapters
-- Multi-step autonomous workflows
+- General multi-step autonomous workflows
 
 ## Phase 3 — Workspace
 
@@ -51,6 +50,7 @@ Current increment:
 - Markdown notes
 - Local knowledge vault indexing and search
 - Basic development project scaffolding
+- Workspace backup and restore with path-safety checks
 - Workspace unit tests
 
 Remaining:
@@ -92,7 +92,7 @@ Remaining:
 - Real licensing and entitlement enforcement
 - Centralized updates
 - Remote fleet monitoring
-- Support and backup services
+- Support services
 
 ## Phase 6 — Production readiness
 
@@ -134,24 +134,26 @@ Remaining:
 Current increment:
 
 - Native FastAPI application and MCP server
-- Minimal ACP v1 stdio adapter
+- Minimal ACP v1 stdio adapter with session close/list
 - Native autonomous preset with approval
-- MetaMCP and Activepieces gateway configuration
+- Optional bearer authentication and autonomous request metrics
+- MetaMCP and Activepieces gateway and flow configuration
 - API unit tests and CI integration
 
 Remaining:
 
-- Full ACP permissions and session lifecycle
-- Activepieces flow adapter
+- Full ACP permissions
+- Activepieces flow execution
 - MetaMCP middleware and observability
-- Remote gateway authentication and tenant isolation
+- Remote gateway tenant isolation
 
 ## Phase 9 — Desktop hardening
 
 Current increment:
 
 - Single-instance locking with stale-lock recovery
-- Telemetry field sanitization
+- Telemetry field sanitization and `RISHI_TELEMETRY=0` opt-out
+- Restrictive POSIX data, database, and lock permissions
 - Cline Desktop pattern review
 - Bun hardening tests
 
@@ -160,6 +162,16 @@ Remaining:
 - Windows installer signing and process cleanup
 - Sidecar HTTP/WebSocket transport
 - OS secure storage for credentials
-- Desktop telemetry opt-out controls
+
+## Phase 10 — Completeness audit
+
+Current increment:
+
+- Phase-by-phase completeness review in `docs/COMPLETENESS.md`
+- Feasible gap closure across bootstrap, agent runtime, API, desktop, and workspace backup
+
+Remaining:
+
+- Track the large platform and production items listed in `docs/COMPLETENESS.md`
 
 Each phase should produce runnable, tested increments rather than only documentation.

@@ -51,11 +51,35 @@ class RishiAgentRuntimeTests(unittest.TestCase):
         result = self.agent.run("build something")
         self.assertEqual(result["status"], "needs_clarification")
 
+    def test_write_file_with_approval(self):
+        result = self.agent.run("write note.txt hello", approved=True)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(
+            (self.workspace / "note.txt").read_text(encoding="utf-8"), "hello"
+        )
+
+    def test_write_file_requires_approval(self):
+        result = self.agent.run("write note.txt hello")
+        self.assertEqual(result["status"], "awaiting_approval")
+
+    def test_multi_step_plan(self):
+        result = self.agent.run("LIST FILES AND READ a.txt", approved=True)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(len(result["results"]), 2)
+        self.assertEqual(result["results"][1]["result"]["content"], "alpha")
+
     def test_audit_excludes_file_content(self):
         self.agent.run("read a.txt", approved=True)
         audit = self.agent.audit_path.read_text(encoding="utf-8")
         self.assertNotIn("alpha", audit)
         self.assertIn("read_file", audit)
+
+    def test_audit_excludes_write_content(self):
+        self.agent.run("write note.txt super-secret", approved=True)
+        audit = self.agent.audit_path.read_text(encoding="utf-8")
+        self.assertNotIn("super-secret", audit)
+        self.assertIn("write_file", audit)
+        self.assertIn("note.txt", audit)
 
 
 if __name__ == "__main__":

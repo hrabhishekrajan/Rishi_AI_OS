@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import re
 
 MAX_FILE_BYTES = 1024 * 1024
 MAX_FILES = 100
@@ -66,6 +67,22 @@ def read_file(workspace, args):
     }
 
 
+def write_file(workspace, args):
+    root = Path(workspace).resolve()
+    relative_path = args.get("path")
+    content = args.get("content")
+    if not relative_path or content is None:
+        return {"success": False, "error": "path and content are required"}
+    target = resolve_within_workspace(root, relative_path)
+    if target.is_dir():
+        return {"success": False, "error": "target is a directory"}
+    if len(content.encode("utf-8")) > MAX_FILE_BYTES:
+        return {"success": False, "error": "content exceeds size limit"}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(content, encoding="utf-8")
+    return {"success": True, "path": str(target.relative_to(root))}
+
+
 class RishiAgent:
     def __init__(self, workspace, audit_path=None):
         self.workspace = Path(workspace).resolve()
@@ -81,10 +98,30 @@ class RishiAgent:
         self.registry.register(
             "read_file", lambda args: read_file(self.workspace, args)
         )
+        self.registry.register(
+            "write_file", lambda args: write_file(self.workspace, args)
+        )
 
     def plan(self, intent):
         text = intent.strip()
         lowered = text.lower()
+        match = re.search(r"list files and read\s+(.+)", text, re.IGNORECASE)
+        if match:
+            path = match.group(1).strip()
+            if path:
+                return [
+                    {"tool": "list_files", "args": {"path": "."}},
+                    {"tool": "read_file", "args": {"path": path}},
+                ]
+        if lowered.startswith("write "):
+            parts = text.split(maxsplit=2)
+            if len(parts) == 3:
+                return [
+                    {
+                        "tool": "write_file",
+                        "args": {"path": parts[1], "content": parts[2]},
+                    }
+                ]
         if lowered in ("list", "list files", "list directory") or "list files" in lowered:
             return [{"tool": "list_files", "args": {"path": "."}}]
         if lowered.startswith("read "):
@@ -125,6 +162,17 @@ class RishiAgent:
         return result
 
     def _audit(self, result):
+        plan = []
+        has_write = False
+        for step in result["plan"]:
+            args = dict(step.get("args", {}))
+            if step["tool"] == "write_file":
+                has_write = True
+                args.pop("content", None)
+            plan.append({"tool": step["tool"], "args": args})
+        intent = result["intent"]
+        if has_write:
+            intent = "<redacted write intent>"
         results = [
             {
                 "tool": item["tool"],
@@ -134,9 +182,9 @@ class RishiAgent:
             for item in result.get("results", [])
         ]
         record = {
-            "intent": result["intent"],
+            "intent": intent,
             "status": result["status"],
-            "plan": result["plan"],
+            "plan": plan,
             "results": results,
         }
         self.audit_path.parent.mkdir(parents=True, exist_ok=True)

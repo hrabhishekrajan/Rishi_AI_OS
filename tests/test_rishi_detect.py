@@ -91,6 +91,16 @@ class RishiDetectTests(unittest.TestCase):
         self.assertIn("network-firmware", identifiers)
         self.assertNotIn("kvm", identifiers)
 
+    def test_base_os_selection(self):
+        self.assertEqual(
+            rishi_detect.select_base_os("portable", {"memory": {"total_mib": 1024}}),
+            "alpine",
+        )
+        self.assertEqual(
+            rishi_detect.select_base_os("desktop", {"memory": {"total_mib": 8192}}),
+            "debian",
+        )
+
     def test_model_requirements(self):
         host = {
             "gpus": ["VGA compatible controller: NVIDIA Corporation"],

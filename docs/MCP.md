@@ -4,10 +4,11 @@
 
 Rishi now includes a native API package in `apps/api`:
 
-- FastAPI application with health, autonomous preset, and gateway endpoints.
+- FastAPI application with health, autonomous preset, gateway, and metrics endpoints.
 - MCP server mounted at `/mcp/mcp` using the official MCP Python SDK.
-- Minimal ACP v1 JSON-RPC stdio adapter.
+- Minimal ACP v1 JSON-RPC stdio adapter with session create, prompt, close, list, and cancel methods.
 - Native autonomous preset with explicit approval before execution.
+- Optional bearer authentication through `RISHI_API_TOKEN` for `/autonomous`, `/gateways`, and `/metrics`.
 
 ## MetaMCP
 
@@ -20,6 +21,8 @@ The native Rishi MCP endpoint can be registered as one upstream server, and Meta
 [Activepieces](https://github.com/activepieces/activepieces) exposes automation pieces as MCP servers. Rishi keeps Activepieces as an external gateway configured with `ACTIVEPIECES_MCP_URL`.
 
 Activepieces is not vendored because of repository size and license metadata. No Activepieces credentials are read or logged by Rishi.
+
+`config/activepieces-flow.json` defines the `rishi-autonomous` MCP-tool flow with a required approval step before the echo action. It is configuration only; Activepieces flow execution remains external.
 
 ## Gateway configuration
 

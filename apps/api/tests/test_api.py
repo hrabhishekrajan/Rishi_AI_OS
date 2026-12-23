@@ -4,13 +4,14 @@ from unittest import mock
 
 from fastapi.testclient import TestClient
 
-from apps.api.acp import handle_message
+from apps.api.acp import SESSIONS, handle_message
 from apps.api.app import app
 from apps.api.activepieces import configured_gateways
 
 
 class ApiTests(unittest.TestCase):
     def setUp(self):
+        SESSIONS.clear()
         self.client = TestClient(app)
 
     def test_health(self):
@@ -44,6 +45,44 @@ class ApiTests(unittest.TestCase):
             }
         )
         self.assertEqual(response["result"]["stopReason"], "end_turn")
+
+    def test_acp_session_lifecycle(self):
+        created = handle_message({"jsonrpc": "2.0", "id": 3, "method": "session/new"})
+        session_id = created["result"]["sessionId"]
+        prompted = handle_message(
+            {
+                "jsonrpc": "2.0",
+                "id": 4,
+                "method": "session/prompt",
+                "params": {"sessionId": session_id, "prompt": "hello"},
+            }
+        )
+        self.assertEqual(prompted["result"]["stopReason"], "end_turn")
+        handle_message(
+            {
+                "jsonrpc": "2.0",
+                "id": 5,
+                "method": "session/close",
+                "params": {"sessionId": session_id},
+            }
+        )
+        listed = handle_message({"jsonrpc": "2.0", "id": 6, "method": "session/list"})
+        self.assertEqual(listed["result"]["sessions"][0]["status"], "closed")
+
+    def test_api_token_auth_and_metrics(self):
+        with mock.patch.dict(os.environ, {"RISHI_API_TOKEN": "secret"}, clear=False):
+            unauthorized = self.client.post("/autonomous", json={"intent": "echo hi"})
+            self.assertEqual(unauthorized.status_code, 401)
+            authorized = self.client.post(
+                "/autonomous",
+                json={"intent": "echo hi", "approved": True},
+                headers={"Authorization": "Bearer secret"},
+            )
+            self.assertEqual(authorized.status_code, 200)
+            metrics = self.client.get(
+                "/metrics", headers={"Authorization": "Bearer secret"}
+            )
+            self.assertIn("autonomous_requests", metrics.json())
 
     def test_gateways(self):
         with mock.patch.dict(

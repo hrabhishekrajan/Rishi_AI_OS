@@ -1,11 +1,15 @@
 import { Database } from "bun:sqlite";
-import { mkdirSync } from "node:fs";
+import { chmodSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import process from "node:process";
 import { sanitizeTelemetry } from "./telemetry";
 
 export function openDatabase(dataDir: string): Database {
   mkdirSync(dataDir, { recursive: true });
-  const db = new Database(join(dataDir, "rishi.db"));
+  const databasePath = join(dataDir, "rishi.db");
+  if (process.platform !== "win32") chmodSync(dataDir, 0o700);
+  const db = new Database(databasePath);
+  if (process.platform !== "win32") chmodSync(databasePath, 0o600);
   db.exec(`
     CREATE TABLE IF NOT EXISTS tenants (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -72,6 +76,7 @@ export function addMessage(
 }
 
 export function recordTelemetry(db: Database, event: string, data: unknown) {
+  if (process.env.RISHI_TELEMETRY === "0") return { success: true, skipped: true };
   db.query("INSERT INTO telemetry(event, data) VALUES (?, ?)").run(
     event,
     JSON.stringify(sanitizeTelemetry(data)),

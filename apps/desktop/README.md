@@ -28,6 +28,8 @@ TELEGRAM_BOT_TOKEN=<token> RISHI_DATA_DIR=/tmp/rishi-data /tmp/rishi-desktop tel
 
 - A single-instance lock prevents concurrent desktop processes and recovers stale locks.
 - Telemetry records only allowlisted primitive fields; paths, URLs, tokens, and free-form content are excluded.
+- Set `RISHI_TELEMETRY=0` to disable local telemetry recording.
+- On POSIX systems, the data directory, database, and instance lock use restrictive `0700`/`0600` permissions.
 - The lock is released when the CLI exits.
 
 ## Capabilities and boundaries
