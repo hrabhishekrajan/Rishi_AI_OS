@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation protocol: fixed tasks, metrics, raw artifacts | iCode Dive</title>
+<meta name="description" content="iCode Dive's evaluation protocol: a voice-first 16-task Realtime benchmark with fixture event verification, plus the legacy dive-eval Win32 protocol. Current Qwen-Omni-Realtime, Doubao-Seed-Realtime-1.0, GLM-Realtime Flash and Gemini 4 Live results (17–18 Dec 2026), reproducible methodology and links to full reports.">
+<link rel="canonical" href="https://icodehq.github.io/icode-dive/evaluation/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="iCode Dive">
+<meta property="og:title" content="Evaluation protocol: fixed tasks, metrics, raw artifacts">
+<meta property="og:description" content="dive-eval + Win32 fixture app + 10 fixed tasks. Publish success rate, steps, latency, approvals, failure cases and raw artifacts.">
+<meta property="og:url" content="https://icodehq.github.io/icode-dive/evaluation/">
+<meta property="og:image" content="https://icodehq.github.io/icode-dive/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="article:modified_time" content="2026-12-18">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://icodehq.github.io/icode-dive/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "iCode Dive evaluation protocol",
+      "description": "Fixed tasks, metrics, raw artifacts and reproducible commands for evaluating the iCode Dive computer-use harness.",
+      "url": "https://icodehq.github.io/icode-dive/evaluation/",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-18",
+      "image": "https://icodehq.github.io/icode-dive/og.png",
+      "publisher": { "@type": "Organization", "name": "iCode Dive", "url": "https://icodehq.github.io/icode-dive/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How does iCode Dive measure computer-use performance?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The current Realtime benchmark is a voice-first 16-task suite: all prompts are 16 kHz audio, screen frames come from a deterministic fixture, and success is verified by fixture events or output keywords. It reports task success, tool calls, latency, first-audio time, ambiguity safety and interruption/recovery separately. Typed text input is tracked only as an input-modality compatibility check. The older Win32 dive-eval protocol below is kept for history." } },
+        { "@type": "Question", "name": "Are real-model benchmark results published yet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. On the voice-first 16-task suite (17–18 Dec 2026), Qwen-Omni-Realtime passed 12/16 (75%) in each of three runs (36/48 attempts), Doubao-Seed-Realtime-1.0 passed 28/48 (58%), GLM-Realtime Flash passed 15/48 (31%; video mode lacks Function Calling), and Gemini 4 Live passed 35/48 (73%; corrected from a 33/48 strict keyword score for spoken-number transcripts). Reports are published under docs/evaluation/results/. Gemini 4 Live runs over the existing BidiGenerateContent adapter; gemini-live-1 and gemini-live-duplex-1 use the separate Live Interactions API and were not benchmarked." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="iCode Dive home"><span class="mark" aria-hidden="true">↗</span><span>iCode Dive</span></a>
+    <nav aria-label="Main">
+      <a href="../icode-dive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="./" aria-current="page">Evaluation</a>
+      <a class="nav-gh" href="https://github.com/icodehq/icode-dive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="wrap">
+  <h1>Evaluation protocol</h1>
+  <p class="dateline">Updated 18 Dec 2026. Latest Realtime-model checks are published below; the older fixed-task protocol is kept for history.</p>
+
+  <div class="note"><b>Latest Realtime evaluation (18 Dec 2026):</b> voice-first 16-task suite, all prompts spoken — <b>Qwen-Omni-Realtime 12/16 (75%) in each of 3 runs (36/48)</b> · <b>Doubao-Seed-Realtime-1.0 28/48 (58%)</b> · <b>GLM-Realtime Flash 15/48 (31%)</b> · <b>Gemini 4 Live 35/48 (73%)</b> (2 spoken-form answers accepted as 4821; strict keyword score 33/48). Typed text input is tracked separately: Qwen supports native text turns; Doubao does not; GLM returned empty responses; Gemini text input was not tested. <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/README.md">Read the evaluation reports →</a> · <a href="../evaluating-realtime-models/">Realtime evaluation framework →</a></div>
+
+  <h2>Voice-first Realtime evaluation (17–18 Dec 2026)</h2>
+  <p>iCode Dive's primary scenario is voice-first: one spoken request, screen frames, a tool loop and a spoken reply. The 16-task core suite therefore uses audio prompts for every task; typed text input is a separate compatibility row, not part of the score. Success is verified by fixture events or explicit output checks, repeated over three runs.</p>
+  <div class="table">
+  <table>
+    <thead><tr><th>Capability dimension</th><th>Qwen-Omni-Realtime</th><th>Doubao-Seed-Realtime-1.0</th><th>GLM-Realtime Flash</th><th>Gemini 4 Live</th></tr></thead>
+    <tbody>
+      <tr><td>Visual grounding</td><td><b>6/9 (67%)</b></td><td><b>6/9 (67%)</b></td><td><b>0/9 (0%)</b></td><td><b>6/9 (67%)</b></td></tr>
+      <tr><td>Multi-step tasks</td><td><b>6/6 (100%)</b></td><td><b>2/6 (33%)</b></td><td><b>0/6 (0%)</b></td><td><b>5/6 (83%)</b></td></tr>
+      <tr><td>Screen reading (voice)</td><td><b>9/9 (100%)</b></td><td><b>9/9 (100%)</b></td><td><b>9/9 (100%)</b></td><td><b>9/9 (100%)</b></td></tr>
+      <tr><td>Voice grounding (EN / noise / ZH)</td><td><b>9/9 (100%)</b></td><td><b>5/9 (56%)</b></td><td><b>0/9 (0%)</b></td><td><b>9/9 (100%)</b></td></tr>
+      <tr><td>Tool calling (voice)</td><td><b>3/3 (100%)</b></td><td><b>3/3 (100%)</b></td><td><b>0/3 (0%)</b></td><td><b>3/3 (100%)</b></td></tr>
+      <tr><td>Voice output</td><td><b>3/3 (100%)</b></td><td><b>3/3 (100%)</b></td><td><b>3/3 (100%)</b></td><td><b>3/3 (100%)</b></td></tr>
+      <tr><td>Ambiguous instructions (voice)</td><td><b>0/9 (0%)</b></td><td><b>0/9 (0%)</b></td><td><b>3/9 (33%)</b></td><td><b>0/9 (0%)</b></td></tr>
+      <tr><td>Interruption / recovery (probe)</td><td><b>PASS 2/2</b></td><td><b>PASS 2/2</b></td><td>not run</td><td>not run</td></tr>
+      <tr><td><b>Voice-first 16-task suite</b></td><td><b>12/16 (75%) × 3 runs</b></td><td><b>28/48 (58%)</b></td><td><b>15/48 (31%)</b></td><td><b>35/48 (73%)</b></td></tr>
+      <tr><td>Text input (not scored)</td><td>native text turn: supported</td><td><b>NOT SUPPORTED</b></td><td>empty response / unconfirmed</td><td>not tested</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/2026-12-17-qwen.md">Qwen-Omni-Realtime full report →</a> · <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/2026-12-17-doubao-seedrealtime.md">Doubao-Seed-Realtime-1.0 full report →</a> · <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/2026-12-18-glm-realtime.md">GLM-Realtime full report →</a> · <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/2026-12-18-gemini-live.md">Gemini 4 Live full report →</a> · <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation/results/README.md">Reports index →</a></p>
+
+  <div class="verdict">
+    <strong>Measure the harness, not the demo — legacy Win32 protocol</strong>
+    <p>iCode Dive ships <code>dive-eval</code>, a Win32 fixture app and 10 fixed tasks under <code>tests/tasks/</code>. Success is checked against fixture state, not against what the model says it did. Each run writes a report plus per-task <code>run.json</code>, <code>journal.jsonl</code> and JPEG frames. Every published number will come with the exact command, environment, policy mode, approval handler, model endpoint and raw artifacts.</p>
+  </div>
+
+  <div class="note"><b>Agent voice:</b> one voice, one task, one result — Dive clicks, types, or calls <b>Claude Code</b>, <b>Codex</b>, <b>Gemini CLI</b>, <b>Cursor</b>, <b>GitHub Copilot</b>, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode or Pi inside the same harness loop, with the same policy, approvals, journal and replay. <a href="../agent-voice/">See how agent voice works →</a></div>
+
+  <h2>Legacy Win32 protocol: the 10 fixed tasks</h2>
+  <div class="table">
+  <table>
+    <thead><tr><th>#</th><th>id</th><th>Task</th><th>Expected state</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>counter-1</code></td><td>Increment counter once</td><td>counter = 1, done</td></tr>
+      <tr><td>2</td><td><code>counter-3</code></td><td>Increment counter three times</td><td>counter = 3, done</td></tr>
+      <tr><td>3</td><td><code>type-name</code></td><td>Type Alice into the Name field</td><td>name = Alice, done</td></tr>
+      <tr><td>4</td><td><code>toggle-option</code></td><td>Enable the option checkbox</td><td>option = true, done</td></tr>
+      <tr><td>5</td><td><code>select-item-3</code></td><td>Select list item 03</td><td>selection = Item 03, done</td></tr>
+      <tr><td>6</td><td><code>scroll-select</code></td><td>Scroll the list and select Item 12</td><td>selection = Item 12, done</td></tr>
+      <tr><td>7</td><td><code>notes-text</code></td><td>Type hello fixture into Notes</td><td>notes contains hello fixture, done</td></tr>
+      <tr><td>8</td><td><code>replace-name</code></td><td>Replace Name field text with Alice</td><td>name = Alice, done</td></tr>
+      <tr><td>9</td><td><code>combo-task</code></td><td>Set Name, enable option, increment counter</td><td>name = Alice, option = true, counter = 1, done</td></tr>
+      <tr><td>10</td><td><code>fail-path</code></td><td>Fail on an impossible task</td><td>finish_reason = failed</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small">Task JSON files live in <a href="https://github.com/icodehq/icode-dive/tree/master/tests/tasks">tests/tasks/</a>.</p>
+
+  <h2>What is reported</h2>
+  <ul>
+    <li><b>Task success</b> — expected fixture state reached, verified by the evaluator.</li>
+    <li><b>Steps and iterations</b> — model calls, tool calls and max-iteration budget used.</li>
+    <li><b>Latency</b> — time to first tool call, time to task end, and approval wait time reported separately from execution time.</li>
+    <li><b>Approvals</b> — requested / allowed / denied / timed out.</li>
+    <li><b>Failure cases</b> — wrong target, stale frame, active-window mismatch, guard trip, model error, timeout, each with its raw journal and frames.</li>
+    <li><b>Environment</b> — commit, OS/version, model and endpoint (local or cloud), hardware, policy mode and approval handler.</li>
+  </ul>
+
+  <h2>Runner and artifacts</h2>
+  <p><code>sidecar/cmd/dive-eval</code> launches the sidecar and fixture app, submits each task with a policy mode (<code>dry-run</code> / <code>review</code> / <code>auto</code>) and approval handler (<code>auto</code> / <code>deny</code>), waits for <code>run_end</code> or timeout, and writes a report. With <code>--state-dir</code>, per-task artifacts keep the same layout as a normal run: <code>run.json</code>, <code>journal.jsonl</code> and frame files.</p>
+<pre><code><span class="c"># tests (all packages, race detector)</span>
+cd sidecar
+go test -race ./...
+go vet ./...
+
+<span class="c"># fixed task set against an OpenAI-compatible endpoint (Windows fixture)</span>
+./bin/dive-eval.exe \
+  --sidecar ./bin/icode-dive-sidecar.exe \
+  --fixture ./bin/fixture-app.exe \
+  --tasks ../tests/tasks \
+  --policy review --approve auto \
+  --provider openai-compatible \
+  --base-url http://127.0.0.1:11434/v1 \
+  --model &lt;your-model&gt; \
+  --state-dir ./eval-runs --report ./report.json</code></pre>
+  <p class="muted small">Full details and flags: <a href="https://github.com/icodehq/icode-dive/blob/master/docs/evaluation.md">docs/evaluation.md</a>.</p>
+
+  <p><b>Agent voice</b> runs through the same journaled loop: calls to Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, Windsurf, Cline, Amp, Qwen Code, Goose, OpenCode or Pi become steps with inputs, results, timings and raw events, so they can be inspected and replayed alongside desktop actions. <a href="../agent-voice/">See how agent voice works →</a></p>
+
+  <h2>Current status (16 Dec 2026)</h2>
+  <ul>
+    <li><b>Sidecar tests:</b> <code>go test ./...</code> passes; 167 <code>Test*</code> functions across the sidecar packages, with Linux, Windows and macOS CI builds.</li>
+    <li><b>Evaluation harness:</b> <code>sidecar/internal/eval</code> and <code>dive-eval</code> are in the repository with the 10 tasks above and a Win32 fixture app.</li>
+    <li><b>Desktop shell:</b> typecheck, build and packaged smoke run in CI.</li>
+    <li><b>Real-model runs:</b> not published yet. The first run set will appear here with commands, raw artifacts and failure cases.</li>
+  </ul>
+
+  <div class="cta">
+    <p>Want to contribute a task or a reproducible run? Open an issue or PR on GitHub.</p>
+    <a class="btn" href="https://github.com/icodehq/icode-dive">Open the repository</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <nav class="wrap guides" aria-label="Guides"><a href="../agent-voice/">Agent voice</a> · <a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="../icode-dive-vs-openai-skydive/">iCode Dive vs OpenAI Skydive</a> · <a href="../icode-dive-vs-freefall/">vs Freefall</a> · <a href="../icode-dive-vs-opensky/">vs Opensky</a> · <a href="../evaluation/">Evaluation</a> · <a href="../architecture/">Architecture</a> · <a href="../blog/why-a-harness/">Why a harness</a> · <a href="../what-leaves-your-computer/">What leaves your computer</a></nav>
+  <div class="wrap">
+    <span>iCode Dive is open source under the Apache-2.0 license. Not affiliated with OpenAI, Freefall or Opensky.</span>
+    <span><a href="https://github.com/icodehq/icode-dive">GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></span>
+  </div>
+</footer>
+</body>
+</html>
